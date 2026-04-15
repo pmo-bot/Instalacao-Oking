@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo de Integração · OKING Client · Allhub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --openk:       #0f4c81;
+      --openk-light: #1a6fc4;
+      --openk-pale:  #e8f1fb;
+      --seller:      #2d6a4f;
+      --seller-light:#40916c;
+      --seller-pale: #d8f3dc;
+      --both:        #7209b7;
+      --both-light:  #9d4edd;
+      --both-pale:   #ede7f6;
+      --border:      #e2e8f0;
+      --bg:          #f8fafc;
+      --text:        #1e293b;
+      --muted:       #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0a2d52 0%, #0f4c81 55%, #1565c0 100%);
+      color: white;
+      padding: 1.8rem 2rem 1.8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: rgba(255,255,255,0.88);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .32rem 1rem;
+      border-radius: 2rem;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: .5rem;
+    }
+    .hero h1 span { color: #60a5fa; }
+    .hero p {
+      color: rgba(255,255,255,0.72);
+      font-size: .95rem;
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .hero-note {
+      margin-top: 1.4rem;
+      font-size: .75rem;
+      color: rgba(255,255,255,0.42);
+    }
+
+    /* ── Container ── */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── Context cards ── */
+    .context-section { margin-top: 1rem; margin-bottom: 1.2rem; }
+    .context-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 4px 28px rgba(0,0,0,0.09);
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .ctx-item { flex: 1 1 260px; max-width: 360px; }
+    .ctx-item { display: flex; gap: .75rem; align-items: flex-start; }
+    .ctx-icon {
+      width: 2.5rem; height: 2.5rem;
+      border-radius: .6rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .ctx-icon.blue   { background: #dbeafe; }
+    .ctx-icon.green  { background: #d1fae5; }
+    .ctx-icon.amber  { background: #fef3c7; }
+    .ctx-icon.purple { background: #ede9fe; }
+    .ctx-label { font-size: .68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .09em; }
+    .ctx-value { font-size: .88rem; font-weight: 600; color: var(--text); margin-top: .1rem; line-height: 1.4; }
+
+    /* ── Section title ── */
+    .section-title { text-align: center; margin: 1.2rem 0 .5rem; }
+    .section-title h2 { font-size: 1.25rem; font-weight: 800; }
+    .section-title p  { font-size: .83rem; color: var(--muted); margin-top: .3rem; }
+
+    /* ── Legend ── */
+    .legend { display: flex; justify-content: center; gap: 1.75rem; margin: 1rem 0 2rem; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: .4rem; font-size: .74rem; font-weight: 600; color: var(--muted); }
+    .legend-dot { width: .72rem; height: .72rem; border-radius: 50%; }
+    .legend-dot.openk  { background: var(--openk-light); }
+    .legend-dot.seller { background: var(--seller-light); }
+    .legend-dot.both   { background: var(--both-light); }
+
+    /* ── Timeline ── */
+    .timeline { position: relative; padding-bottom: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%; transform: translateX(-50%);
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--openk-light) 0%, #cbd5e1 92%);
+      border-radius: 2px;
+    }
+
+    .tl-step {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: calc(50% + 2.75rem);
+      margin-bottom: 1.4rem;
+      position: relative;
+    }
+    .tl-step.right {
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: calc(50% + 2.75rem);
+    }
+
+    /* Center node */
+    .tl-node {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 3rem; height: 3rem;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; font-weight: 800; color: white;
+      z-index: 2;
+      box-shadow: 0 0 0 4px white, 0 4px 14px rgba(0,0,0,0.17);
+    }
+    .tl-node.openk  { background: linear-gradient(135deg, var(--openk), var(--openk-light)); }
+    .tl-node.seller { background: linear-gradient(135deg, var(--seller), var(--seller-light)); }
+    .tl-node.both   { background: linear-gradient(135deg, var(--both), var(--both-light)); }
+
+    /* Step card */
+    .step-card {
+      background: white;
+      border-radius: .9rem;
+      padding: 1.2rem 1.4rem;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
+      max-width: 370px;
+      width: 100%;
+      border-left: 4px solid transparent;
+      transition: box-shadow .2s, transform .15s;
+    }
+    .step-card:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.12); transform: translateY(-2px); }
+    .step-card.openk  { border-left-color: var(--openk-light); }
+    .step-card.seller { border-left-color: var(--seller-light); }
+    .step-card.both   { border-left-color: var(--both-light); }
+
+    .tl-step.right .step-card { border-left: none; border-right: 4px solid transparent; }
+    .tl-step.right .step-card.openk  { border-right-color: var(--openk-light); }
+    .tl-step.right .step-card.seller { border-right-color: var(--seller-light); }
+    .tl-step.right .step-card.both   { border-right-color: var(--both-light); }
+
+    .step-header { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; }
+    .step-icon   { font-size: 1.35rem; }
+    .step-phase  {
+      font-size: .6rem; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; padding: .2rem .65rem; border-radius: 2rem;
+    }
+    .step-phase.openk  { background: var(--openk-pale); color: var(--openk); }
+    .step-phase.seller { background: var(--seller-pale); color: var(--seller); }
+    .step-phase.both   { background: var(--both-pale); color: var(--both); }
+
+    .step-title { font-size: .93rem; font-weight: 700; line-height: 1.3; margin-bottom: .4rem; }
+    .step-desc  { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+    .step-desc strong { color: var(--text); }
+
+    .step-tags  { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .75rem; }
+    .step-tag   { background: #f1f5f9; color: var(--muted); font-size: .64rem; font-weight: 600; padding: .2rem .5rem; border-radius: .3rem; }
+
+    /* ── Special cases ── */
+    .special-section { margin: .5rem 0 2rem; }
+    .special-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fff8e1 100%);
+      border: 1px solid #fde68a;
+      border-radius: 1rem;
+      padding: 1.4rem 1.6rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .special-icon  { font-size: 1.5rem; flex-shrink: 0; }
+    .special-title { font-size: .9rem; font-weight: 700; color: #92400e; margin-bottom: .4rem; }
+    .special-text  { font-size: .8rem; color: #78350f; line-height: 1.65; }
+
+    /* ── Summary row ── */
+    .summary-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin: 2rem 0 3rem; }
+    .summary-card {
+      background: white; border-radius: .9rem;
+      padding: 1.25rem; text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .summary-num { font-size: 2.1rem; font-weight: 800; line-height: 1; }
+    .summary-num.blue   { color: var(--openk-light); }
+    .summary-num.green  { color: var(--seller-light); }
+    .summary-num.purple { color: var(--both-light); }
+    .summary-label { font-size: .74rem; color: var(--muted); margin-top: .4rem; font-weight: 500; }
+
+    /* ── Footer ── */
+    footer {
+      background: #0a2d52;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 1.2rem;
+      font-size: .74rem;
+    }
+    footer strong { color: rgba(255,255,255,0.82); }
+
+    /* ── Doc CTA ── */
+    .doc-cta {
+      background: linear-gradient(135deg, #0a2d52 0%, #0f4c81 100%);
+      padding: 2.2rem 1.5rem;
+      margin-top: 1rem;
+    }
+    .doc-cta-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.5rem; flex-wrap: wrap;
+    }
+    .doc-cta-label {
+      font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: #93c5fd; margin-bottom: .4rem;
+    }
+    .doc-cta-title {
+      font-size: 1.05rem; font-weight: 700; color: white; line-height: 1.35;
+    }
+    .doc-cta-sub {
+      font-size: .78rem; color: rgba(255,255,255,0.55); margin-top: .3rem;
+    }
+    .doc-cta-btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: white; color: var(--openk);
+      font-size: .88rem; font-weight: 800;
+      padding: .85rem 1.8rem;
+      border-radius: .6rem;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+    }
+    .doc-cta-btn:hover { background: #dbeafe; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.28); }
+    .doc-arrow { font-size: 1rem; }
+
+    /* ── Responsive ── */
+    @media(max-width: 680px) {
+      .timeline::before { left: 1.75rem; }
+      .tl-step, .tl-step.right {
+        padding-left: 4.5rem;
+        padding-right: 0;
+        justify-content: flex-start;
+      }
+      .tl-node { left: 1.75rem; top: 1.5rem; transform: translate(-50%,-50%); }
+      .tl-step.right .step-card { border-right: none; border-left: 4px solid; }
+      .tl-step.right .step-card.openk  { border-left-color: var(--openk-light); }
+      .tl-step.right .step-card.seller { border-left-color: var(--seller-light); }
+      .tl-step.right .step-card.both   { border-left-color: var(--both-light); }
+      .context-card { grid-template-columns: 1fr; }
+      .summary-row  { grid-template-columns: 1fr; }
+      .hero h1      { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-badge">Processo de Onboarding · Openk</div>
+    <h1>Fluxo de Integração<br><span>OKING Client · Allhub</span></h1>
+    <p>Visão geral das etapas e responsabilidades para ativação de um novo Seller na plataforma de integração.</p>
+    <div class="hero-note">Documento de referência interno — Openk Tecnologia</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Context cards -->
+  <section class="context-section">
+    <div class="context-card">
+      <div class="ctx-item">
+        <div class="ctx-icon green">🏗️</div>
+        <div>
+          <div class="ctx-label">Infraestrutura</div>
+          <div class="ctx-value">OKING instalado na máquina do cliente</div>
+        </div>
+      </div>
+      <div class="ctx-item">
+        <div class="ctx-icon purple">📦</div>
+        <div>
+          <div class="ctx-label">Entidades sincronizadas</div>
+          <div class="ctx-value">Produto · Preço · Estoque · NF · Cliente · Pedido</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section title -->
+  <div class="section-title">
+    <h2>Etapas do Processo</h2>
+    <p>Sequência de atividades entre Openk e Seller até o go-live da integração</p>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot openk"></div> Responsabilidade Openk</div>
+    <div class="legend-item"><div class="legend-dot seller"></div> Responsabilidade Seller</div>
+    <div class="legend-item"><div class="legend-dot both"></div> Atividade Conjunta</div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline">
+
+    <!-- 1 -->
+    <div class="tl-step">
+      <div class="tl-node openk">1</div>
+      <div class="step-card openk">
+        <div class="step-header">
+          <span class="step-icon">📄</span>
+          <span class="step-phase openk">Openk</span>
+        </div>
+        <div class="step-title">Envio da Documentação de Integração</div>
+        <div class="step-desc">A Openk disponibiliza ao Seller toda a documentação técnica necessária para iniciar a integração com a plataforma Allhub.</div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="tl-step right">
+      <div class="tl-node seller">2</div>
+      <div class="step-card seller">
+        <div class="step-header">
+          <span class="step-icon">🗄️</span>
+          <span class="step-phase seller">Seller</span>
+        </div>
+        <div class="step-title">Criação do Esquema no Banco de Dados</div>
+        <div class="step-desc">O Seller cria um esquema dedicado no banco de dados (<strong>Openk Semáforo</strong>) para armazenar as tabelas de integração.</div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="tl-step">
+      <div class="tl-node openk">3</div>
+      <div class="step-card openk">
+        <div class="step-header">
+          <span class="step-icon">💻</span>
+          <span class="step-phase openk">Openk</span>
+        </div>
+        <div class="step-title">Instalação do OKING Client</div>
+        <div class="step-desc">A equipe Openk realiza a instalação e configuração do OKING Client no ambiente do Seller, na máquina onde a integração será executada.</div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="tl-step">
+      <div class="tl-node openk">4</div>
+      <div class="step-card openk">
+        <div class="step-header">
+          <span class="step-icon">📋</span>
+          <span class="step-phase openk">Openk</span>
+        </div>
+        <div class="step-title">Envio dos Modelos de Query</div>
+        <div class="step-desc">A Openk fornece ao Seller os modelos padronizados de queries que servirão como base para a personalização das consultas ao banco de dados.</div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="tl-step right">
+      <div class="tl-node seller">5</div>
+      <div class="step-card seller">
+        <div class="step-header">
+          <span class="step-icon">⚙️</span>
+          <span class="step-phase seller">Seller</span>
+        </div>
+        <div class="step-title">Criação das Queries e Procedures</div>
+        <div class="step-desc">O Seller personaliza todas as consultas e procedures conforme o modelo recebido, adaptando ao seu banco de dados para cada entidade de integração.</div>
+        <div class="step-tags">
+          <span class="step-tag">Produto</span>
+          <span class="step-tag">Preço</span>
+          <span class="step-tag">Estoque</span>
+          <span class="step-tag">NF</span>
+          <span class="step-tag">Cliente</span>
+          <span class="step-tag">Pedido</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="tl-step">
+      <div class="tl-node both">6</div>
+      <div class="step-card both">
+        <div class="step-header">
+          <span class="step-icon">🤝</span>
+          <span class="step-phase both">Conjunto</span>
+        </div>
+        <div class="step-title">Validação das Queries e Procedures</div>
+        <div class="step-desc">Openk e Seller realizam a validação conjunta (a quatro mãos) de todas as queries e procedures criadas, garantindo consistência e integridade dos dados.</div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="tl-step">
+      <div class="tl-node openk">7</div>
+      <div class="step-card openk">
+        <div class="step-header">
+          <span class="step-icon">⏱️</span>
+          <span class="step-phase openk">Openk</span>
+        </div>
+        <div class="step-title">Criação dos Agendamentos (Jobs)</div>
+        <div class="step-desc">A Openk configura e ativa os agendamentos automáticos para cada job de sincronização na plataforma Allhub.</div>
+        <div class="step-tags">
+          <span class="step-tag">Job Produto</span>
+          <span class="step-tag">Job Preço</span>
+          <span class="step-tag">Job Estoque</span>
+          <span class="step-tag">Job Pedido</span>
+          <span class="step-tag">Job Cliente</span>
+          <span class="step-tag">Job NF</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+
+  <!-- Special cases -->
+  <section class="special-section">
+    <div class="special-card">
+      <div class="special-icon">⚠️</div>
+      <div>
+        <div class="special-title">Casos Especiais — Suporte Adicional à Criação de Queries</div>
+        <div class="special-text">Em situações onde o Seller encontra dificuldade na elaboração das queries mesmo após o recebimento dos modelos, a Openk pode oferecer suporte adicional para essa criação.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <div class="summary-row">
+    <div class="summary-card">
+      <div class="summary-num blue">4</div>
+      <div class="summary-label">Etapas Openk</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-num green">2</div>
+      <div class="summary-label">Etapas Seller</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-num purple">1</div>
+      <div class="summary-label">Etapa Conjunta</div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="doc-cta">
+  <div class="container">
+    <div class="doc-cta-inner">
+      <div class="doc-cta-text">
+        <div class="doc-cta-label">📚 Documentação Técnica</div>
+        <div class="doc-cta-title">Guia completo de instalação e configuração do OKING Client</div>
+        <div class="doc-cta-sub">Disponibilizado ao Seller no início do processo de integração &nbsp;·&nbsp; Inclui os modelos de queries para cada entidade</div>
+      </div>
+      <a class="doc-cta-btn" href="https://doc.clickup.com/3130265/p/h/2zgwt-20903/d00134a1c2efffa/2zgwt-20903" target="_blank" rel="noopener">
+        <span>Acessar Documentação</span>
+        <span class="doc-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Openk Tecnologia</strong> &nbsp;·&nbsp; Documento de uso interno &nbsp;·&nbsp; Fluxo de Integração OKING Client
+</footer>
+
+</body>
+</html>
