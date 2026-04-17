@@ -1,0 +1,3285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia de Instalação · OKING Client</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --openk:#0f4c81;--openk-light:#1a6fc4;--openk-pale:#e8f1fb;
+      --border:#e2e8f0;--bg:#f8fafc;--text:#1e293b;--muted:#64748b;
+      --success:#059669;--success-pale:#d1fae5;--warn:#b45309;--warn-pale:#fef3c7;
+      --tip:#0d9488;--tip-pale:#f0fdfa;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+
+    /* Hero */
+    .hero{background:linear-gradient(135deg,#0a2d52 0%,#0f4c81 55%,#1565c0 100%);color:white;padding:1.2rem 2rem;text-align:center;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+    .hero-back{position:absolute;top:.75rem;right:2rem;z-index:1;color:rgba(255,255,255,.7);font-size:.75rem;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:.3rem;transition:color .2s;}
+    .hero-back:hover{color:white;}
+    .hero-badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.88);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.18rem .7rem;border-radius:2rem;margin-bottom:.3rem;}
+    .hero h1{font-size:1.35rem;font-weight:800;line-height:1.2;margin-bottom:.2rem;}
+    .hero h1 span{color:#60a5fa;}
+    .hero p{color:rgba(255,255,255,.72);font-size:.78rem;max-width:580px;margin:0 auto;line-height:1.4;}
+
+    .container{max-width:960px;margin:0 auto;padding:0 1.5rem;}
+
+    /* Layout */
+    .layout{display:flex;gap:2rem;max-width:1100px;margin:0 auto;padding:2rem 1.5rem;align-items:flex-start;}
+
+    /* Sidebar */
+    .sidebar{width:240px;flex-shrink:0;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;scrollbar-width:thin;}
+    .sidebar-title{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.5rem;padding-left:.5rem;}
+    .nav-item{display:flex;align-items:center;gap:.5rem;padding:.4rem .6rem;border-radius:.4rem;font-size:.76rem;font-weight:600;color:var(--muted);cursor:pointer;transition:background .15s,color .15s;border:none;background:none;width:100%;text-align:left;}
+    .nav-item:hover{background:var(--openk-pale);color:var(--openk);}
+    .nav-item.active{background:var(--openk-pale);color:var(--openk);}
+    .nav-item.sub{padding-left:1.5rem;font-size:.72rem;font-weight:500;}
+    .nav-item.sub.active{font-weight:700;}
+    .nav-item.nav-toggle .toggle-arrow{margin-left:auto;}
+    .nav-group{}
+    .nav-group-toggle{display:flex;align-items:center;justify-content:space-between;gap:.3rem;padding:.4rem .6rem;border-radius:.4rem;font-size:.76rem;font-weight:700;color:var(--text);cursor:pointer;transition:background .15s;border:none;background:none;width:100%;text-align:left;}
+    .nav-group-toggle:hover{background:var(--openk-pale);color:var(--openk);}
+    .nav-group-toggle .nav-num{flex-shrink:0;}
+    .nav-group-toggle .toggle-arrow{font-size:.6rem;transition:transform .2s;margin-left:auto;color:var(--muted);}
+    .nav-group-toggle.collapsed .toggle-arrow{transform:rotate(-90deg);}
+    .nav-group-label.collapsed .toggle-arrow{transform:rotate(-90deg);}
+    .nav-sub-list{overflow:hidden;transition:max-height .25s ease;}
+    .nav-sub-list.collapsed{max-height:0 !important;}
+    .nav-group-label{font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8;padding:.6rem .6rem .2rem;margin-top:.3rem;}
+    .nav-num{width:1.3rem;height:1.3rem;border-radius:50%;background:#e2e8f0;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;flex-shrink:0;}
+    .nav-item.active .nav-num{background:var(--openk);color:white;}
+
+    /* Main */
+    .main{flex:1;min-width:0;}
+    .section{display:none;}
+    .section.active{display:block;}
+
+    /* Section header */
+    .section-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid var(--border);}
+    .section-icon{width:2.8rem;height:2.8rem;border-radius:.65rem;background:var(--openk-pale);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+    .section-num{font-size:.68rem;font-weight:700;color:var(--openk);text-transform:uppercase;letter-spacing:.1em;}
+    .section-title-text{font-size:1.15rem;font-weight:800;}
+    .section-sub{font-size:.8rem;color:var(--muted);margin-top:.15rem;}
+
+    /* Step */
+    .step{background:white;border-radius:.8rem;border:1px solid var(--border);padding:1.2rem 1.4rem;margin-bottom:1rem;}
+    .step-head{display:flex;align-items:flex-start;gap:.75rem;}
+    .step-badge{width:1.8rem;height:1.8rem;border-radius:50%;background:var(--openk);color:white;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;flex-shrink:0;margin-top:.1rem;}
+    .step-title{font-size:.93rem;font-weight:700;margin-bottom:.35rem;}
+    .step-body{font-size:.82rem;color:var(--muted);line-height:1.65;}
+    .step-body p{margin-bottom:.4rem;}
+    .step-body strong{color:var(--text);}
+
+    /* Code */
+    code{font-family:'JetBrains Mono',monospace;background:#f1f5f9;color:#0f4c81;font-size:.77rem;padding:.15rem .45rem;border-radius:.3rem;border:1px solid #e2e8f0;}
+    .code-block{background:#0f172a;color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.7;padding:.9rem 1.1rem;border-radius:.5rem;margin:.6rem 0;overflow-x:auto;}
+    .code-block .cm{color:#64748b;} .code-block .kw{color:#7dd3fc;} .code-block .st{color:#86efac;}
+
+    /* Alerts */
+    .alert{border-radius:.6rem;padding:.85rem 1rem;font-size:.8rem;margin:.75rem 0;display:flex;gap:.6rem;align-items:flex-start;line-height:1.55;}
+    .alert-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem;}
+    .alert.info{background:var(--openk-pale);color:var(--openk);border-left:3px solid var(--openk-light);}
+    .alert.success{background:var(--success-pale);color:#065f46;border-left:3px solid var(--success);}
+    .alert.warn{background:var(--warn-pale);color:var(--warn);border-left:3px solid #f59e0b;}
+    .alert.error{background:#fef2f2;color:#991b1b;border-left:3px solid #ef4444;}
+    .alert.tip{background:var(--tip-pale);color:#134e4a;border-left:3px solid var(--tip);}
+
+    /* Checklist */
+    .checklist{list-style:none;margin:.5rem 0;}
+    .checklist li{display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--muted);padding:.3rem 0;line-height:1.5;}
+    .checklist li::before{content:'✓';color:var(--success);font-weight:800;flex-shrink:0;margin-top:.05rem;}
+    .checklist li strong{color:var(--text);}
+
+    /* Images */
+    .doc-img{width:100%;border-radius:.6rem;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.08);margin:.6rem 0;display:block;}
+    .img-caption{font-size:.7rem;color:var(--muted);text-align:center;margin-top:.2rem;font-style:italic;}
+
+    /* Query tabs */
+    .qtab-bar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;}
+    .qtab{padding:.45rem 1rem;border-radius:.45rem;font-size:.78rem;font-weight:700;cursor:pointer;background:#f1f5f9;color:var(--muted);border:1.5px solid var(--border);transition:all .15s;}
+    .qtab:hover{background:var(--openk-pale);color:var(--openk);border-color:var(--openk-light);}
+    .qtab.active{background:var(--openk);color:white;border-color:var(--openk);}
+    .qpanel{display:none;} .qpanel.active{display:block;}
+    .qcode-wrap{position:relative;margin-top:.6rem;}
+    .qcode{max-height:380px;overflow-y:auto;white-space:pre;font-size:.72rem !important;scrollbar-width:thin;scrollbar-color:#334155 #0f172a;}
+    .copy-btn{position:absolute;top:.5rem;right:.5rem;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.2);border-radius:.35rem;font-size:.68rem;font-weight:700;padding:.25rem .65rem;cursor:pointer;transition:background .2s;}
+    .copy-btn:hover{background:rgba(255,255,255,.22);}
+    .copy-btn.copied{background:#059669;color:white;}
+
+    /* DB tabs (Oracle/MySQL/SQL Server) */
+    .dbtab-bar{display:flex;gap:.4rem;margin-bottom:1rem;}
+    .dbtab{padding:.4rem .9rem;border-radius:.4rem;font-size:.76rem;font-weight:700;cursor:pointer;background:#f1f5f9;color:var(--muted);border:1.5px solid var(--border);transition:all .15s;}
+    .dbtab:hover{background:var(--openk-pale);color:var(--openk);}
+    .dbtab.active{background:var(--openk);color:white;border-color:var(--openk);}
+    .dbpanel{display:none;} .dbpanel.active{display:block;}
+
+    /* Nav buttons */
+    .nav-btns{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);}
+    .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.2rem;border-radius:.5rem;font-size:.82rem;font-weight:700;cursor:pointer;border:none;text-decoration:none;transition:background .2s,transform .15s;min-width:180px;justify-content:center;}
+    .btn-outline{background:white;color:var(--openk);border:1.5px solid var(--openk-light);}
+    .btn-outline:hover{background:var(--openk-pale);}
+    .btn-primary{background:var(--openk);color:white;}
+    .btn-primary:hover{background:var(--openk-light);transform:translateY(-1px);}
+    .btn[disabled]{opacity:.35;pointer-events:none;}
+
+    /* Support */
+    .support-bar{background:linear-gradient(135deg,#0a2d52 0%,#0f4c81 100%);padding:1rem 1.5rem;color:white;margin-top:1rem;}
+    .support-bar-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;}
+    .support-bar-text .support-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#93c5fd;margin-bottom:.25rem;}
+    .support-bar-text .support-title{font-size:.92rem;font-weight:700;color:white;line-height:1.3;}
+    .support-bar-text .support-sub{font-size:.73rem;color:rgba(255,255,255,.55);margin-top:.2rem;}
+    .support-emails{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+    .support-email{background:rgba(255,255,255,.12);color:white;font-size:.78rem;font-weight:600;padding:.45rem 1rem;border-radius:.4rem;text-decoration:none;border:1px solid rgba(255,255,255,.2);transition:background .2s;}
+    .support-email:hover{background:rgba(255,255,255,.22);}
+    footer{background:#0a2d52;color:rgba(255,255,255,.45);text-align:center;padding:.75rem;font-size:.72rem;}
+    footer strong{color:rgba(255,255,255,.82);}
+    .field-table{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:.78rem;}
+    .field-table th{background:#f1f5f9;font-weight:700;color:var(--text);padding:.5rem .75rem;border:1px solid var(--border);text-align:left;font-size:.75rem;}
+    .field-table td{padding:.4rem .75rem;border:1px solid var(--border);vertical-align:top;line-height:1.5;font-size:.78rem;}
+    .field-table td:first-child{font-family:'JetBrains Mono',monospace;font-size:.71rem;color:var(--openk);font-weight:600;}
+    .field-table td:nth-child(2){font-family:'JetBrains Mono',monospace;font-size:.71rem;color:#475569;}
+    .obrig{color:#dc2626;font-weight:700;font-size:.72rem;}
+    .opc{color:#64748b;font-weight:600;font-size:.72rem;}
+    .desab{color:#9ca3af;font-weight:600;font-size:.72rem;text-decoration:line-through;}
+    .subsec-h{font-size:1rem;font-weight:800;color:var(--text);border-left:3px solid var(--openk);padding-left:.7rem;margin:1.75rem 0 .75rem;}
+    .btn-next-top{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;gap:.3rem;padding:.42rem .95rem;border-radius:.4rem;font-size:.75rem;font-weight:700;cursor:pointer;border:none;background:var(--openk);color:white;transition:background .2s;white-space:nowrap;}
+    .btn-next-top:hover{background:var(--openk-light);}
+    .output-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.4rem;padding:.6rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:#334155;margin:.3rem 0;line-height:1.6;}
+    .output-box.success{background:#f0fdf4;border-color:#bbf7d0;color:#166534;}
+    .drive-card{display:inline-flex;align-items:center;gap:.75rem;border:1px solid var(--border);border-radius:.6rem;padding:.8rem 1.1rem;background:white;text-decoration:none;color:var(--text);transition:box-shadow .2s;margin:.75rem 0;}
+    .drive-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.1);}
+    .drive-icon{font-size:1.4rem;flex-shrink:0;}
+    .drive-card-domain{font-size:.75rem;font-weight:700;color:var(--text);}
+    .drive-card-url{font-size:.71rem;color:#6366f1;word-break:break-all;margin-top:.1rem;}
+    .dl-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.42rem 1rem;background:#7c3aed;color:white;border-radius:2rem;font-size:.76rem;font-weight:700;text-decoration:none;transition:background .2s;}
+    .dl-chip:hover{background:#6d28d9;}
+
+    @media(max-width:700px){
+      .layout{flex-direction:column;}
+      .sidebar{width:100%;position:static;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="hero-back" href="index.html">← Voltar ao Fluxo</a>
+  <div class="container">
+    <div class="hero-badge">Documentação Técnica · Openk</div>
+    <h1>Guia de Instalação<br><span>OKING Client</span></h1>
+    <p>Passo a passo completo para instalação, configuração e ativação da integração</p>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Conteúdo</div>
+
+    <div class="nav-group-label">Instalação</div>
+    <button class="nav-item active" onclick="goTo('sec-req')"><span class="nav-num">1</span> Requisitos</button>
+    <button class="nav-item" onclick="goTo('sec-miniconda')"><span class="nav-num">2</span> Instalando Miniconda</button>
+    <button class="nav-item" onclick="goTo('sec-oking')"><span class="nav-num">3</span> Instalando OKING</button>
+
+    <button class="nav-item nav-toggle" id="tog-exec" onclick="goTo('sec-exec-auto'); toggleSub('sub-exec','tog-exec')"><span class="nav-num">4</span> Execução Automática<span class="toggle-arrow" style="font-size:.55rem;color:#94a3b8;transition:transform .2s">▼</span></button>
+    <div class="nav-sub-list" id="sub-exec">
+      <button class="nav-item sub" onclick="goTo('sec-exec-windows')">↳ Windows</button>
+      <button class="nav-item sub" onclick="goTo('sec-exec-linux')">↳ Linux</button>
+      <button class="nav-item sub" onclick="goTo('sec-exec-bat')">↳ Bat - Windows</button>
+      <button class="nav-item sub" onclick="goTo('sec-console')">↳ Via Console</button>
+    </div>
+
+    <button class="nav-item nav-toggle" id="tog-db" onclick="goTo('sec-db'); toggleSub('sub-db','tog-db')"><span class="nav-num">5</span> Banco de Dados<span class="toggle-arrow" style="font-size:.55rem;color:#94a3b8;transition:transform .2s">▼</span></button>
+    <div class="nav-sub-list" id="sub-db">
+      <button class="nav-item sub" onclick="goTo('sec-script-semaforo')">↳ Script Semáforo</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.74rem" onclick="goTo('sec-script-semaforo')">↳ Oracle</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.74rem" onclick="goTo('sec-script-semaforo')">↳ MySql</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.74rem" onclick="goTo('sec-script-semaforo')">↳ SQL Server</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.74rem" onclick="goTo('sec-script-semaforo')">↳ FireBird</button>
+      <button class="nav-item sub" onclick="goTo('sec-procedures')">↳ Procedures</button>
+    </div>
+
+    <button class="nav-item nav-toggle" id="tog-cfg" onclick="goTo('sec-modulos'); toggleSub('sub-cfg','tog-cfg')"><span class="nav-num">6</span> Configuração Módulos<span class="toggle-arrow" style="font-size:.55rem;color:#94a3b8;transition:transform .2s">▼</span></button>
+    <div class="nav-sub-list" id="sub-cfg">
+      <button class="nav-item sub" onclick="goToDbTab('sec-modulos','subsec-estruturas',-1)">↳ Estruturas de Consultas</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.72rem" onclick="goToDbTab('sec-modulos','tw-estruturas',0)">↳ Consulta de Produto</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.72rem" onclick="goToDbTab('sec-modulos','tw-estruturas',1)">↳ Consulta de Estoque</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.72rem" onclick="goToDbTab('sec-modulos','tw-estruturas',2)">↳ Consulta de Preço</button>
+      <button class="nav-item sub" onclick="goToDbTab('sec-modulos','subsec-oking-hub',-1)">↳ OKING HUB</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.72rem" onclick="goToDbTab('sec-modulos','tw-oking-hub',0)">↳ Produtos - OKING HUB</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.72rem" onclick="goToDbTab('sec-modulos','tw-oking-hub',1)">↳ Estoque - OKING HUB</button>
+      <button class="nav-item sub" style="padding-left:2.4rem;font-size:.72rem" onclick="goToDbTab('sec-modulos','tw-oking-hub',2)">↳ Preço - OKING HUB</button>
+      <button class="nav-item sub" onclick="goToDbTab('sec-modulos','subsec-totvs',-1)">↳ TOTVS - Querys</button>
+    </div>
+
+    <button class="nav-item" onclick="goTo('sec-atualizar')"><span class="nav-num">7</span> Atualizar Versão</button>
+    <button class="nav-item" onclick="goTo('sec-agendador')"><span class="nav-num">8</span> Criando Tarefa no Agendador</button>
+
+    <div class="nav-group-label">Modelos de Queries</div>
+    <button class="nav-item" onclick="goTo('sec-queries')"><span class="nav-num">9</span> Queries Modelo</button>
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="main">
+
+    <!-- ══════════════════════════════════
+         1. REQUISITOS
+    ══════════════════════════════════ -->
+    <div class="section active" id="sec-req">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <div><div class="section-num">Etapa 1</div><div class="section-title-text">Requisitos</div></div>
+        <button class="btn-next-top" onclick="goTo('sec-miniconda')">Próximo: Miniconda →</button>
+      </div>
+
+      <div class="alert info"><span class="alert-icon">ℹ️</span><span>Verifique todos os pré-requisitos antes de iniciar. O OKING Client é executado na máquina do cliente onde a integração será operada.</span></div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">1</div>
+          <div style="width:100%">
+            <div class="step-title">Python 3.10 ou superior</div>
+            <div class="step-body">
+              <p>Download: <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="color:var(--openk-light)">python.org/downloads</a> — versão <strong>3.10++</strong> obrigatória.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">2</div>
+          <div style="width:100%">
+            <div class="step-title">PIP — Gerenciador de pacotes do Python</div>
+            <div class="step-body">
+              <p>Para checar se está instalado:</p>
+              <div class="code-block"><span class="kw">pip</span> --version</div>
+              <p>Para instalar/atualizar:</p>
+              <div class="code-block"><span class="kw">pip install</span> pip</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">3</div>
+          <div style="width:100%">
+            <div class="step-title">Oracle Instant Client (apenas para bancos Oracle)</div>
+            <div class="step-body">
+              <p>Necessário para conexão via pacote <code>cx_oracle</code> do Python. Download direto do site oficial:</p>
+              <p><a href="https://www.oracle.com/database/technologies/instant-client/downloads.html" target="_blank" rel="noopener" style="color:var(--openk-light)">oracle.com → Instant Client Downloads</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">4</div>
+          <div style="width:100%">
+            <div class="step-title">Banco de Dados Semáforo</div>
+            <div class="step-body">
+              <p>Scripts fornecidos pela <strong>Openk</strong> para criação do esquema de integração. Opcionalmente o banco poderá ser criado pela própria Openk, informando apenas o usuário <strong>MASTER</strong> para a criação.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">5</div>
+          <div style="width:100%">
+            <div class="step-title">Apenas para Linux (caso necessário)</div>
+            <div class="step-body">
+              <p>Requerido para instalar o pacote <code>pyodbc</code>:</p>
+              <div class="code-block">sudo apt install unixodbc-dev</div>
+              <p>Requerido para utilizar o instantclient da Oracle:</p>
+              <div class="code-block">sudo apt install oracle-instantclient-odbc</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" disabled>← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-miniconda')">Próximo: Miniconda →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         2. INSTALANDO MINICONDA
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-miniconda">
+      <div class="section-header">
+        <div class="section-icon">🐍</div>
+        <div><div class="section-num">Etapa 2</div><div class="section-title-text">Instalando o Miniconda</div></div>
+        <button class="btn-next-top" onclick="goTo('sec-oking')">Próximo: OKING →</button>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">1</div>
+          <div style="width:100%">
+            <div class="step-title">Faça o download do Miniconda</div>
+            <div class="step-body">
+              <p>Acesse <a href="https://docs.conda.io/en/latest/miniconda.html" target="_blank" rel="noopener" style="color:var(--openk-light)">docs.conda.io/miniconda</a>, vá até a seção <strong>Windows installers</strong> e baixe o instalador correspondente à versão do Python instalada na máquina.</p>
+              <img src="img/miniconda-01-download.png" alt="Tabela Windows installers no site Conda" class="doc-img">
+              <div class="img-caption">Tabela de Windows installers — escolha conforme a versão do Python (recomendado: Python 3.9, 64-bit)</div>
+              <div class="alert warn"><span class="alert-icon">⚠️</span><span>Verifique a versão do Python antes de baixar. Para ambientes Windows 64-bit, use <strong>Miniconda3 Windows 64-bit</strong>.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">2</div>
+          <div style="width:100%">
+            <div class="step-title">Execute o instalador — Passos 1 a 4</div>
+            <div class="step-body">
+              <p>Após o download, execute o <code>.exe</code> e siga as telas do assistente:</p>
+              <img src="img/miniconda-02-instalador-1-4.png" alt="Passos 1 a 4 do instalador Miniconda" class="doc-img">
+              <ul class="checklist" style="margin-top:.5rem">
+                <li><strong>1º —</strong> Tela de boas-vindas: clique em <strong>Next</strong></li>
+                <li><strong>2º —</strong> Licença: clique em <strong>I Agree</strong></li>
+                <li><strong>3º —</strong> Tipo de instalação: selecione <strong>All Users</strong> e clique em <strong>Next</strong></li>
+                <li><strong>4º —</strong> Pasta de destino: mantenha o padrão <code>C:\ProgramData\Miniconda3</code> e clique em <strong>Next</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">3</div>
+          <div style="width:100%">
+            <div class="step-title">Execute o instalador — Passos 5 a 8</div>
+            <div class="step-body">
+              <img src="img/miniconda-03-instalador-5-8.png" alt="Passos 5 a 8 do instalador Miniconda" class="doc-img">
+              <ul class="checklist" style="margin-top:.5rem">
+                <li><strong>5º —</strong> Opções avançadas: marque <strong>Register Miniconda3 as the system Python 3.9</strong> e clique em <strong>Install</strong></li>
+                <li><strong>6º —</strong> Aguarde a instalação ser concluída</li>
+                <li><strong>7º —</strong> Instalação completa: clique em <strong>Next</strong></li>
+                <li><strong>8º —</strong> Tela final: clique em <strong>Finish</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">4</div>
+          <div style="width:100%">
+            <div class="step-title">Localize o Anaconda Prompt no menu Iniciar</div>
+            <div class="step-body">
+              <p>Após a instalação, clique em <strong>Iniciar</strong> e pesquise por <strong>"Anaconda"</strong>. Clique em <strong>Anaconda Prompt (Miniconda3)</strong>.</p>
+              <img src="img/miniconda-04-prompt.png" alt="Anaconda Prompt no menu Iniciar" class="doc-img">
+              <div class="alert success"><span class="alert-icon">✅</span><span>O terminal estará pronto quando exibir <strong>(base)</strong> no início da linha de comando.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin:.8rem 0 .4rem;padding:.4rem .6rem;background:#f1f5f9;border-left:3px solid var(--openk);border-radius:.3rem;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--openk)">Execução</div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">5</div>
+          <div style="width:100%">
+            <div class="step-title">Instale o OKING via pip</div>
+            <div class="step-body">
+              <ul class="checklist">
+                <li>Localize o <strong>Anaconda (Miniconda3)</strong> no menu Iniciar e abra o prompt</li>
+                <li>Execute o comando abaixo para instalar o OKING e todos os pacotes (dependências) do Python utilizados</li>
+              </ul>
+              <div class="code-block"><span class="kw">pip install</span> oking==4.1.4</div>
+              <p>Mais informações sobre o pacote podem ser encontradas em <a href="https://pypi.org/project/oking" target="_blank" rel="noopener" style="color:var(--openk-light)">pypi.org/project/oking</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-req')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-oking')">Próximo: OKING →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         3. INSTALANDO OKING
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-oking">
+      <div class="section-header">
+        <div class="section-icon">⚙️</div>
+        <div><div class="section-num">Etapa 3</div><div class="section-title-text">Instalando o OKING Client</div></div>
+        <button class="btn-next-top" onclick="goTo('sec-exec-auto')">Próximo: Execução →</button>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">1</div>
+          <div style="width:100%">
+            <div class="step-title">Confirme a instalação do OKING</div>
+            <div class="step-body">
+              <p>O comando <code>pip install oking</code> vai instalar o OKING em si e todos os pacotes (dependências) do Python nos quais são utilizados.</p>
+              <img src="img/oking-01-pip-install.png" alt="Terminal com pip install oking" class="doc-img">
+              <div class="img-caption">Instalação concluída — todos os pacotes listados como satisfied</div>
+              <div class="alert tip"><span class="alert-icon">📗</span><span><strong>Versão:</strong> sempre verificar a última versão do OKING em <a href="https://pypi.org/project/oking" target="_blank" rel="noopener" style="color:var(--tip)">pypi.org/project/oking</a></span></div>
+              <div class="alert warn"><span class="alert-icon">⚠️</span><span><strong>ATENÇÃO:</strong> Caso tenha problemas para instalar o pacote <strong>cx-Oracle</strong> (ao instalar o pacote oking) siga os passos da seção <button onclick="goTo('sec-miniconda')" style="background:none;border:none;color:var(--warn);font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit">&quot;Instalando Miniconda&quot;</button></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">2</div>
+          <div style="width:100%">
+            <div class="step-title">Execute o OKING e informe o Shortname</div>
+            <div class="step-body">
+              <p>No prompt, execute o comando <code>oking</code>. Na primeira execução será solicitado o <strong>Shortname de acesso</strong> fornecido pela Openk:</p>
+              <img src="img/oking-02-shortname.png" alt="Dialog solicitando Shortname" class="doc-img">
+              <div class="img-caption">Informe o Shortname fornecido pela Openk e clique em Salvar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">2</div>
+          <div style="width:100%">
+            <div class="step-title">Informe o Token de acesso</div>
+            <div class="step-body">
+              <p>A tela de boas-vindas solicitará o <strong>Token de acesso</strong> da conta na plataforma Allhub:</p>
+              <img src="img/oking-03-token.png" alt="Tela com token de acesso" class="doc-img">
+              <div class="img-caption">Informe o Token de acesso fornecido pela Openk e clique em Entrar</div>
+              <div class="alert info"><span class="alert-icon">ℹ️</span><span>Tenha em mãos os dados técnicos de conectividade do banco de dados antes de continuar.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">3</div>
+          <div style="width:100%">
+            <div class="step-title">Preencha os dados de conexão com o banco</div>
+            <div class="step-body">
+              <p>Após o login, preencha as configurações da integração:</p>
+              <img src="img/oking-04-config-db.png" alt="Tela de configuração do banco" class="doc-img">
+              <ul class="checklist" style="margin-top:.5rem">
+                <li><strong>Tipo do Banco</strong> — ex: ORACLE, MySQL, SQL Server</li>
+                <li><strong>Host ou IP</strong> — endereço do servidor</li>
+                <li><strong>Esquema</strong> — nome do schema/banco</li>
+                <li><strong>Usuário e Senha</strong> — credenciais de acesso</li>
+              </ul>
+              <p style="margin-top:.5rem">Clique em <strong>Salvar configurações</strong> e depois em <strong>Abrir Operações</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-miniconda')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-exec-auto')">Próximo: Execução →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         4. EXECUÇÃO AUTOMÁTICA
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-exec-auto">
+      <div class="section-header">
+        <div class="section-icon">▶️</div>
+        <div><div class="section-num">Etapa 4</div><div class="section-title-text">Execução Automática</div></div>
+        <button class="btn-next-top" onclick="goTo('sec-exec-windows')">Próximo: Windows →</button>
+      </div>
+
+      <div class="alert info"><span class="alert-icon">ℹ️</span><span>O OKING pode ser executado de forma automática via <strong>Agendador de Tarefas do Windows</strong> (Task Scheduler) ou de forma manual via console. Ambas as abordagens são detalhadas nesta e na próxima seção.</span></div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">1</div>
+          <div style="width:100%">
+            <div class="step-title">Tela de Operações da Integração</div>
+            <div class="step-body">
+              <p>Acesse a tela de Operações clicando em <strong>Abrir Operações</strong> na tela de configuração. Cada aba corresponde a um módulo (Estoque, Preço, Produto, Cliente, Pedido, Nota Fiscal etc.):</p>
+              <img src="img/oking-05-operacoes.png" alt="Tela de operações OKING" class="doc-img">
+              <div class="img-caption">Tela de operações — configure o Comando SQL, o Intervalo e ative o Status da Tarefa para cada módulo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">2</div>
+          <div style="width:100%">
+            <div class="step-title">Configure cada módulo</div>
+            <div class="step-body">
+              <p>Para cada aba de módulo:</p>
+              <ul class="checklist">
+                <li>Defina o <strong>Status da Tarefa</strong> como <strong>Ligada</strong> para ativar o módulo</li>
+                <li>Cole o <strong>Comando SQL</strong> correspondente ao modelo fornecido pela Openk (veja seção Queries Modelo)</li>
+                <li>Defina o <strong>Intervalo</strong> em minutos entre cada execução (ex: 10 minutos para estoque)</li>
+                <li>Clique em <strong>Salvar configurações</strong></li>
+                <li>Use <strong>Validar Query</strong> para testar e verificar registros retornados</li>
+                <li>Use <strong>Executar JOB</strong> para executar manualmente e confirmar funcionamento</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-oking')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-exec-windows')">Próximo: Windows →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         4a. EXEC AUTOMÁTICA - WINDOWS
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-exec-windows">
+      <div class="section-header">
+        <div class="section-icon">🪟</div>
+        <div>
+          <div class="section-num">Etapa 4 · Sub-seção</div>
+          <div class="section-title-text">Windows (Task Scheduler)</div>
+          <div class="section-sub">Agendamento automático via Agendador de Tarefas</div>
+        </div>
+        <button class="btn-next-top" onclick="goTo('sec-exec-linux')">Próximo: Linux →</button>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">1</div>
+          <div style="width:100%">
+            <div class="step-title">Faça o download do arquivo</div>
+            <div class="step-body">
+              <p>Baixe o arquivo de configuração do Agendador de Tarefas:</p>
+              <a href="Oking - Agendamento.xml" download style="display:inline-flex;align-items:center;gap:.4rem;background:#e8f1fb;color:var(--openk);font-size:.8rem;font-weight:700;padding:.45rem 1rem;border-radius:.4rem;border:1.5px solid var(--openk-light);text-decoration:none;margin:.4rem 0;">📥 Oking - Agendamento.xml</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">2</div>
+          <div style="width:100%">
+            <div class="step-title">Importe o arquivo no Agendador de Tarefas</div>
+            <div class="step-body">
+              <p>Acessando o <strong>Agendador de Tarefas</strong>, utilize o arquivo baixado para importar uma nova tarefa através do botão indicado na imagem abaixo:</p>
+              <img src="img/windows-01-agendador-importar.png" alt="Agendador de Tarefas - botão importar" class="doc-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">3</div>
+          <div style="width:100%">
+            <div class="step-title">Acesse a aba Actions / Ações</div>
+            <div class="step-body">
+              <p>Uma tela deverá aparecer com as configurações da tarefa importada. Acesse a aba <strong>"Actions"</strong> ou <strong>"Ações"</strong>.</p>
+              <img src="img/windows-02-create-task.png" alt="Create Task - aba Actions" class="doc-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">4</div>
+          <div style="width:100%">
+            <div class="step-title">Edite a ação</div>
+            <div class="step-body">
+              <p>Selecione a ação listada em <strong>"Actions"</strong> ou <strong>"Ações"</strong> e clique em <strong>"Edit"</strong> ou <strong>"Editar"</strong>.</p>
+              <img src="img/windows-03-edit-action.png" alt="Ação listada - botão Edit" class="doc-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">5</div>
+          <div style="width:100%">
+            <div class="step-title">Configure o caminho do Python e os argumentos</div>
+            <div class="step-body">
+              <ul class="checklist">
+                <li>Na janela de edição da ação, campo <strong>Program/script</strong>: substitua <code>{python-path}</code> pelo caminho do Python que se encontra na variável de ambiente <strong>PATH</strong> do Windows</li>
+                <li>No campo <strong>"Add Arguments"</strong> ou <strong>"Adicione argumentos"</strong>, informe: <code>-console</code> e <code>-t+ {token}</code></li>
+              </ul>
+              <img src="img/windows-04-edit-action-args.png" alt="Edit Action - Program/script e Add arguments" class="doc-img">
+              <div class="alert warn"><span class="alert-icon">⚠️</span><span><strong>Atenção:</strong> Na execução agendada sempre deve informar os parâmetros <code>-console</code> e <code>-t+</code>. Caso exista mais de um TOKEN, deve ser criado um agendamento para cada TOKEN.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">6</div>
+          <div>
+            <div class="step-title">Finalize</div>
+            <div class="step-body">
+              <p>Feito esses passos, dê <strong>OK</strong> nas janelas e a tarefa será criada.</p>
+              <div class="alert success"><span class="alert-icon">✅</span><span>Feito esses passos, dê OK nas janelas e a tarefa será criada.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-exec-auto')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-exec-linux')">Próximo: Linux →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         4b. EXEC AUTOMÁTICA - LINUX
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-exec-linux">
+      <div class="section-header">
+        <div class="section-icon">🐧</div>
+        <div>
+          <div class="section-num">Etapa 4 · Sub-seção</div>
+          <div class="section-title-text">Linux (crontab)</div>
+          <div class="section-sub">Agendamento automático via crontab</div>
+        </div>
+        <button class="btn-next-top" onclick="goTo('sec-exec-bat')">Próximo: Bat - Windows →</button>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">1</div>
+          <div style="width:100%">
+            <div class="step-title">Faça o download do arquivo abaixo</div>
+            <div class="step-body">
+              <a href="oking.sh" download style="display:inline-flex;align-items:center;gap:.4rem;background:#e8f1fb;color:var(--openk);font-size:.8rem;font-weight:700;padding:.45rem 1rem;border-radius:.4rem;border:1.5px solid var(--openk-light);text-decoration:none;margin:.4rem 0;">📥 oking.sh</a>
+              <ul class="checklist" style="margin-top:.6rem">
+                <li>Abra o arquivo em modo de edição de texto, e insira o diretório onde contém o executável do OKING, e preencha o parâmetro <code>--console</code> e <code>[-t={token}]</code>:
+                  <ul class="checklist">
+                    <li>exemplo: <code>-- console -t=xpdofgpofigh</code></li>
+                  </ul>
+                </li>
+              </ul>
+              <p style="margin-top:.5rem">Abra o arquivo em modo de edição de texto, e insira o diretório onde contém o executável do OKING.</p>
+              <img src="img/linux-01-oking-sh.png" alt="Conteúdo do arquivo oking.sh" class="doc-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">2</div>
+          <div style="width:100%">
+            <div class="step-title">Confirme o diretório do executável e faça o download no servidor</div>
+            <div class="step-body">
+              <p>Geralmente o diretório padrão é <code>/usr/local/bin</code>, onde deverá ser localizado o executável "oking". Caso não encontre o executável, valide o diretório com:</p>
+              <div class="code-block"><span class="kw">whereis</span> oking</div>
+              <img src="img/linux-02-cat-oking-sh.png" alt="ls /usr/local/bin confirmando localização do oking" class="doc-img">
+              <p style="margin-top:.5rem">Para fazer o download do arquivo "oking.sh" no diretório do cliente, basta digitar o comando <code>wget</code> + URL:</p>
+              <div class="code-block" style="background:#fffbea;border-left:3px solid #f59e0b;">wget https://t3130265.p.clickup-attachments.com/t3130265/bc9e064b-3ac2-4a99-8cbe-6c2c71dc51ae/oking.sh</div>
+              <img src="img/linux-03-chmod.png" alt="wget URL no terminal" class="doc-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">3</div>
+          <div style="width:100%">
+            <div class="step-title">Visualize o conteúdo do arquivo oking.sh</div>
+            <div class="step-body">
+              <p>Para visualizar o conteúdo do arquivo "oking.sh"</p>
+              <ul class="checklist">
+                <li>digite o comando: <code>cat oking.sh</code> <em>(arquivo que foi adicionado)</em>.</li>
+                <li>Confirme se o diretório que está no arquivo, é o mesmo que se encontra o executável do oking</li>
+                <li>Confirme se existe os dois parâmetros <code>[--console]</code> e <code>[-t={token}]</code>.</li>
+              </ul>
+              <img src="img/linux-04-run-script.png" alt="cat oking.sh mostrando conteúdo" class="doc-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin:1.2rem 0 .5rem;padding:.4rem .6rem;background:#f1f5f9;border-left:3px solid var(--openk);border-radius:.3rem;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--openk)">Adicionado ao CRONTAB</div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">4</div>
+          <div style="width:100%">
+            <div class="step-title">Estrutura do crontab</div>
+            <div class="step-body">
+              <p>A estrutura de tempo do crontab é:</p>
+              <div class="code-block"><span class="kw">[Minute]</span> <span class="st">[Hora]</span> <span class="kw">[Day_of_Month]</span> <span class="st">[Month]</span> <span class="kw">[Day_of_Week]</span> <span class="cm">[comando]</span></div>
+              <p>Onde o <code>*</code> significa <strong>qualquer valor</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">5</div>
+          <div style="width:100%">
+            <div class="step-title">Crie a tarefa no crontab</div>
+            <div class="step-body">
+              <p>Para criar a tarefa basta digitar o comando <code>crontab -e</code>:</p>
+              <div class="code-block"><span class="kw">crontab</span> -e</div>
+              <img src="img/linux-05-crontab-e.png" alt="crontab -e abrindo editor" class="doc-img">
+              <p style="margin-top:.5rem">No exemplo acima, entenderia que o que estiver nesse script será executado:</p>
+              <ul class="checklist">
+                <li>no minuto 16</li>
+                <li>a qualquer hora</li>
+                <li>de todos os dias</li>
+                <li>de cada mês</li>
+                <li>em todos os dias da semana</li>
+              </ul>
+              <p style="margin-top:.5rem">Para editar o valor do tempo que a tarefa será iniciada, nessa mesma tela pressione a tecla <strong>Insert</strong>, que habilitará o modo de edição, logo após preencha o valor:</p>
+              <img src="img/linux-06-crontab-insert.png" alt="crontab preparado para edição" class="doc-img">
+              <img src="img/linux-07-crontab-list.png" alt="vim em modo INSERT" class="doc-img">
+              <ul class="checklist" style="margin-top:.5rem">
+                <li>Para sair do modo de edição, pressione a tecla <strong>"ESC"</strong>.</li>
+                <li>Para sair do crontab aperte a tecla <strong>"shift" + ":" + "q"</strong>.</li>
+                <li>Se foi feita alguma alteração, e é necessário que ela fique salva, aperte a tecla <strong>"shift" + ":" + "wq"</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">6</div>
+          <div style="width:100%">
+            <div class="step-title">Verificar e monitorar</div>
+            <div class="step-body">
+              <p>Você pode observar o crontab atual, basta digitar o comando <code>"crontab -l"</code>.</p>
+              <div class="code-block"><span class="kw">crontab</span> -l</div>
+              <img src="img/linux-08-ps-grep.png" alt="crontab -l mostrando a tarefa" class="doc-img">
+              <p style="margin-top:.5rem">Para verificar se o oking está em execução, digite o comando <code>"ps -ef | grep"</code> + <code>"oking.sh"</code> <em>(nome do arquivo)</em>.</p>
+              <div class="code-block"><span class="kw">ps</span> -ef | grep oking.sh</div>
+              <p style="margin-top:1rem">Caso o arquivo não tenha permissão para ser executado, basta digitar o comando:</p>
+              <div class="code-block"><span class="kw">chmod</span> +x oking.sh</div>
+              <p style="margin-top:.5rem">Rodar o script manual para confirmar senão há erro de sintaxe, pois se o arquivo for gerado no Windows, pode ocorrer erro de conversão EOL de Windows(CR LF) para Unix(LF).</p>
+              <p style="margin-top:.5rem">Se o erro de sintaxe permanecer, crie o arquivo dentro do ambiente Linux, mas antes o arquivo antigo deverá ser excluído, para criar o arquivo digite o comando:</p>
+              <p><code>vim oking.sh</code> <em>(nome do arquivo a ser criado)</em> e preencha as informações do script:</p>
+              <img src="img/linux-04-run-script.png" alt="cat oking.sh com script preenchido" class="doc-img">
+              <p style="margin-top:.5rem">Logo após rodar o script manual, confirmando se o script foi digitado corretamente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-exec-windows')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-exec-bat')">Próximo: Bat - Windows →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         4c. EXEC AUTOMÁTICA - BAT WINDOWS
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-exec-bat">
+      <div class="section-header">
+        <div class="section-icon">📄</div>
+        <div>
+          <div class="section-num">Etapa 4 · Sub-seção</div>
+          <div class="section-title-text">Bat - Windows</div>
+          <div class="section-sub">Arquivo .bat para execução automática no Windows</div>
+        </div>
+        <button class="btn-next-top" onclick="goTo('sec-console')">Próximo: Via Console →</button>
+      </div>
+
+      <div class="alert info"><span class="alert-icon">ℹ️</span><span>Criar um arquivo <strong>.bat</strong> é a forma mais prática de iniciar o OKING no Windows com duplo clique ou via Agendador de Tarefas, sem precisar abrir o Anaconda Prompt manualmente.</span></div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">1</div>
+          <div style="width:100%">
+            <div class="step-title">Crie o arquivo oking.bat</div>
+            <div class="step-body">
+              <p>Crie um arquivo de texto com extensão <code>.bat</code> (ex: <code>oking.bat</code>) e cole o conteúdo abaixo. Substitua o caminho do Miniconda se necessário:</p>
+              <div class="qcode-wrap">
+                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                <pre class="code-block qcode">@echo off
+call C:\ProgramData\Miniconda3\Scripts\activate.bat
+call conda activate base
+oking
+pause</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-badge">2</div>
+          <div style="width:100%">
+            <div class="step-title">Execute o arquivo .bat</div>
+            <div class="step-body">
+              <p>Clique duas vezes no arquivo <code>oking.bat</code> para iniciar o OKING. O terminal será aberto e o processo iniciado automaticamente.</p>
+              <div class="alert tip"><span class="alert-icon">💡</span><span>Para execução sem exibir a janela do terminal, use o <strong>Agendador de Tarefas</strong> (seção 8) apontando para este arquivo .bat com a opção <em>"Executar independente de usuário estar logado"</em>.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-exec-linux')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-console')">Próximo: Via Console →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         4b. VIA CONSOLE
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-console">
+      <div class="section-header">
+        <div class="section-icon">💻</div>
+        <div>
+          <div class="section-num">Etapa 4 · Sub-seção</div>
+          <div class="section-title-text">Via Console (comandos)</div>
+          <div class="section-sub">Execução do OKING via linha de comando</div>
+        </div>
+        <button class="btn-next-top" onclick="goTo('sec-db')">Próximo: Banco de Dados →</button>
+      </div>
+
+      <p>O <strong>OKING</strong> possui interface gráfica tanto no ambiente Windows como no ambiente Linux, porém para que funcione no Linux é necessário ter instalados os pacotes de interface gráfica, quando isso não é possível o <strong>OKING</strong> permite a <strong>execução via console</strong>.</p>
+
+      <div class="alert error"><span class="alert-icon">🔴</span><span><strong>Erro:</strong> ao executar o <strong>OKING</strong> e você receber uma mensagem semelhante a esta: <code>"no display name and no $DISPLAY environment variable"</code>. Significa que o sistema operacional <strong>não</strong> suporta a <strong>interface gráfica</strong>.</span></div>
+
+      <!-- COMANDOS VIA CONSOLE -->
+      <div style="margin:1.5rem 0 1rem;padding:.6rem 1rem;background:#e8f1fb;border-left:4px solid var(--openk);border-radius:.4rem;font-size:.85rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--openk)">COMANDOS VIA CONSOLE</div>
+
+      <div class="code-block"><span class="kw">C:&gt; OKING --console</span></div>
+      <p style="margin-top:.7rem">Ao executar o comando acima inicia o <strong>OKING</strong>. Se for a primeira execução será solicitado as informações:</p>
+      <p style="margin:.4rem 0"><strong>SHORTNAME:</strong> Nome do Parceiro <strong>OKING</strong></p>
+      <p style="margin:.4rem 0"><strong>TOKEN:</strong> Token de acesso com permissão para execução da Integração.</p>
+      <p style="margin-top:.7rem">Se já estiver configurado o <strong>OKING</strong> irá pegar o Primeiro TOKEN, e consultar a agenda de tarefas, que será exibida na tela todas as tarefas e sua periodicidade, conforme pode ser observado na imagem abaixo:</p>
+      <img src="img/console-01-oking.png" alt="OKING executando via console mostrando agenda de tarefas" class="doc-img">
+
+      <!-- Executando um TOKEN específico -->
+      <div style="margin:1.8rem 0 .6rem;font-size:1.05rem;font-weight:800;color:var(--fg)">Executando um TOKEN específico</div>
+      <p>O <strong>OKING</strong> permite armazenar e executar vários Tokens diferentes, para isso basta passar como parâmetro o Token desejado.</p>
+      <div class="code-block" style="margin:.6rem 0"><span class="kw">C:&gt; OKING --console -t=</span><span class="st">as454f45fGHJY28345F1F</span></div>
+      <div class="alert warn"><span class="alert-icon">⚠️</span><span><strong>Atenção:</strong> Se o parâmetro de TOKEN não for informado o <strong>OKING</strong> irá pegar o primeiro Token cadastrado para executar.</span></div>
+
+      <!-- Executando uma Tarefa Específica -->
+      <div style="margin:1.8rem 0 .6rem;font-size:1.05rem;font-weight:800;color:var(--fg)">Executando uma Tarefa Específica</div>
+      <p>Todas as tarefas, possuem uma agenda para ser executadas. Mas existem momentos em que precisamos antecipar essa agenda ou até mesmo forçar uma execução.</p>
+      <p style="margin-top:.4rem">Com o <strong>OKING</strong> isso é simples, basta informar o <strong>nome da tarefa</strong> que deseja executar como parâmetro.</p>
+      <p style="margin-top:.8rem"><strong>Existe duas opções de linha de comando:</strong></p>
+      <p style="margin:.6rem 0 .3rem">1. <strong>Com</strong> TOKEN</p>
+      <div class="code-block"><span class="kw">C:&gt; OKING --console -t=</span><span class="st">as454f45fGHJY28345F1F</span> <span class="kw">-j=</span><span class="st">envia_estoque_job</span></div>
+      <p style="margin:.8rem 0 .3rem">2. <strong>Sem</strong> TOKEN</p>
+      <div class="code-block"><span class="kw">C:&gt; OKING --console -j=</span><span class="st">envia_estoque_job</span></div>
+
+      <!-- Outros Comandos -->
+      <div style="margin:1.8rem 0 .6rem;font-size:1.05rem;font-weight:800;color:var(--fg)">Outros Comandos</div>
+      <ul class="checklist">
+        <li>Verificar a versão de OKING instalado
+          <div class="code-block" style="margin-top:.4rem"><span class="kw">C:&gt; OKING --console --version</span></div>
+        </li>
+        <li>Exibir LOGs mais detalhados
+          <div class="code-block" style="margin-top:.4rem"><span class="kw">C:&gt; OKING --console -p</span></div>
+          <p style="margin:.3rem 0">ou</p>
+          <div class="code-block"><span class="kw">C:&gt; OKING --console --payload</span></div>
+        </li>
+        <li>Ambiente de DEV
+          <div class="code-block" style="margin-top:.4rem"><span class="kw">C:&gt; OKING --console --dev</span></div>
+        </li>
+        <li>Cria banco de dados
+          <div class="alert error" style="margin-top:.4rem"><span class="alert-icon">🔴</span><span><strong>Atenção:</strong> Essa opção só deverá ser executada na primeira execução, e Requer permissões de Administrador.</span></div>
+          <div class="code-block" style="background:#2d0a0a"><span class="kw">C:&gt; OKING --console --database</span> <span class="st">usuarioMaster senhaMaster</span></div>
+        </li>
+      </ul>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-exec-bat')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-db')">Próximo: Banco de Dados →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         5. BANCO DE DADOS
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-db">
+      <div class="section-header">
+        <div class="section-icon">🗄️</div>
+        <div><div class="section-num">Etapa 5</div><div class="section-title-text">Banco de Dados</div></div>
+        <button class="btn-next-top" onclick="goTo('sec-script-semaforo')">Próximo: Script Semáforo →</button>
+      </div>
+
+      <p>Para auxiliar na criação do banco de dados <em>Semáforo</em>, separamos os scripts para os diferentes tipos de banco <strong>Oracle</strong>. <strong>Mysql</strong> e <strong>SQL Server</strong>.</p>
+      <p style="margin-top:.6rem">O Banco <em>semáforo</em> é utilizado pelo <strong>OKING</strong> para realizar o controle das atualizações identificado os registros alterados e também armazenar as procedures necessárias.</p>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-console')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-script-semaforo')">Próximo: Script Semáforo →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         5a. SCRIPT BANCO SEMÁFORO
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-script-semaforo">
+      <div class="section-header">
+        <div class="section-icon">📄</div>
+        <div>
+          <div class="section-num">Etapa 5 · Sub-seção</div>
+          <div class="section-title-text">Script Banco Semáforo</div>
+          <div class="section-sub">Scripts de criação do schema openk_semaforo</div>
+        </div>
+        <button class="btn-next-top" onclick="goTo('sec-procedures')">Próximo: Procedures →</button>
+      </div>
+
+      <div class="dbtab-bar">
+        <button class="dbtab active" onclick="showDb(this,0)">🔵 Oracle</button>
+        <button class="dbtab" onclick="showDb(this,1)">🟢 MySql</button>
+        <button class="dbtab" onclick="showDb(this,2)">🔷 SQL Server</button>
+        <button class="dbtab" onclick="showDb(this,3)">🔶 FireBird</button>
+      </div>
+
+      <!-- Oracle -->
+      <div class="dbpanel active" id="db-0">
+        <p>Abaixo segue o script completo de criação de schema <strong>openk_semaforo</strong> para banco de dados <strong>Oracle</strong>, utilizado para controle da integração.</p>
+        <div class="alert warn"><span class="alert-icon">⚠️</span><span>Leia o conteúdo abaixo antes de criar seu Banco, indique que o cadastro com o suporte responsável.</span></div>
+        <div class="qcode-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+          <pre class="code-block qcode">CREATE USER OPENK_SEMAFORO
+  IDENTIFIED BY openk
+  DEFAULT TABLESPACE USERS
+  TEMPORARY TABLESPACE TEMP
+  PROFILE DEFAULT
+  ACCOUNT UNLOCK;
+GRANT DBA TO OPENK_SEMAFORO;
+ALTER USER OPENK_SEMAFORO DEFAULT ROLE ALL;
+GRANT ALL PRIVILEGES TO OPENK_SEMAFORO;
+
+CREATE TABLE OPENK_SEMAFORO.CLIENTE
+(
+    ID                           INTEGER NOT NULL PRIMARY KEY,
+    NOME                         VARCHAR(255) DEFAULT NULL,
+    RAZAO_SOCIAL                 VARCHAR(255) DEFAULT NULL,
+    TIPO_PESSOA                  VARCHAR(1) DEFAULT NULL,
+    CPF_CNPJ                     VARCHAR(14) DEFAULT NULL,
+    EMAIL                        VARCHAR(255) DEFAULT NULL,
+    RG                           VARCHAR(15) DEFAULT NULL,
+    DATA_NASCIMENTO_CONSTITUICAO DATETIME DEFAULT NULL,
+    SEXO                         VARCHAR(1) DEFAULT NULL,
+    ORGAO                        VARCHAR(5) DEFAULT NULL,
+
+    TELEFONE_RESIDENCIAL         VARCHAR(20) DEFAULT NULL,
+    TELEFONE_CELULAR             VARCHAR(20) DEFAULT NULL,
+    INSCRICAO_ESTADUAL           VARCHAR(25) DEFAULT NULL,
+    INSCRICAO_MUNICIPAL          VARCHAR(25) DEFAULT NULL,
+    CODIGO_REPRESENTANTE         VARCHAR(15) DEFAULT NULL,
+    CODIGO_REFERENCIA_ERP        VARCHAR(20) DEFAULT NULL COMMENT 'CODIGO DO CLIENTE NO ERP',
+
+    END_PRINCIPAL_CEP            VARCHAR(8) DEFAULT NULL,
+    END_PRINCIPAL_TIPOLOGRADOURO VARCHAR(20) DEFAULT NULL,
+    END_PRINCIPAL_LOGRADOURO     VARCHAR(255) DEFAULT NULL,
+    END_PRINCIPAL_NUMERO         VARCHAR(20) DEFAULT NULL,
+    END_PRINCIPAL_COMPLEMENTO    VARCHAR(255) DEFAULT NULL,
+    END_PRINCIPAL_BAIRRO         VARCHAR(255) DEFAULT NULL,
+    END_PRINCIPAL_CIDADE         VARCHAR(255) DEFAULT NULL,
+    END_PRINCIPAL_ESTADO         VARCHAR(2) DEFAULT NULL,
+    END_PRINCIPAL_REFERENCIA_ENT VARCHAR(255) DEFAULT NULL,
+    END_PRINCIPAL_CODIGO_IBGE    VARCHAR(15) DEFAULT NULL,
+
+    DIRECAO                      VARCHAR(3) DEFAULT 'OUT',
+    DATA_ALTERACAO               DATE DEFAULT NULL,
+    DATA_SINCRONIZACAO           DATE DEFAULT NULL,
+    ORIGEM_CADASTRO              VARCHAR(3) NULL,
+    DATA_CADASTRO                DATE DEFAULT NULL
+);
+
+CREATE SEQUENCE CLIENTE_SEQ START WITH 1;
+CREATE OR REPLACE TRIGGER CLIENTE_BIR
+BEFORE INSERT ON OPENK_SEMAFORO.CLIENTE
+FOR EACH ROW
+BEGIN
+  SELECT CLIENTE_SEQ.NEXTVAL
+  INTO   :new.ID
+  FROM   dual;
+END;
+
+create table OPENK_SEMAFORO.PEDIDO
+(
+    ID                           NUMBER not null primary key,
+    PEDIDO_OKING_ID              NUMBER NOT NULL,
+    PEDIDO_VENDA_ID              VARCHAR2(50),
+    PEDIDO_CANAL                 VARCHAR2(50),
+    NUMERO_PEDIDO_EXTERNO        VARCHAR2(50),
+    DATA_PEDIDO                  DATETIME NOT NULL,
+    STATUS                       VARCHAR2(50),
+    CLIENTE_ID                   NUMBER not null,
+    VALOR                        NUMBER(9, 2) not null,
+    VALOR_DESCONTO               NUMBER(9, 2) default 0   not null,
+    VALOR_FRETE                  NUMBER(9, 2) default 0.0 not null,
+    VALOR_ADICIONAL_FORMA_PAGT   NUMBER(9, 2) default 0.0 not null,
+    DATA_PAGAMENTO               DATE default NULL,
+    TIPO_PAGAMENTO               VARCHAR2(100) not null,
+    BANDEIRA                     VARCHAR2(100) not null,
+    PARCELAS                     NUMBER default 1 not null,
+    CONDICAO_PAGAMENTO_ERP       VARCHAR2(50),
+    OPCAO_PAGAMENTO_ERP          VARCHAR2(50),
+    CODIGO_RASTREIO              VARCHAR2(255) default NULL,
+    DATA_PREVISAO_ENTREGA        DATE default NULL,
+    TRANSPORTADORA               VARCHAR2(60) default NULL,
+    MODO_ENVIO                   VARCHAR2(50) default NULL,
+    CANAL_ID                     INTEGER not null,
+    LOJA_ID                      NUMBER default NULL,
+    CODIGO_REPRESENTANTE         VARCHAR2(15) default NULL,
+    CNPJ_INTERMEDIADOR           VARCHAR2(15) default NULL,
+
+    END_ENTREGA_CEP              VARCHAR2(8) default NULL,
+    END_ENTREGA_TIPO_LOGRADOURO  VARCHAR2(20) default NULL,
+    END_ENTREGA_LOGRADOURO       VARCHAR2(255) default NULL,
+    END_ENTREGA_NUMERO           VARCHAR2(20) default NULL,
+    END_ENTREGA_COMPLEMENTO      VARCHAR2(255) default NULL,
+    END_ENTREGA_BAIRRO           VARCHAR2(255) default NULL,
+    END_ENTREGA_CIDADE           VARCHAR(255) default NULL,
+    END_ENTREGA_ESTADO           VARCHAR2(2) default NULL,
+    END_ENTREGA_REFERENCIA_ENT   VARCHAR2(255) default NULL,
+    END_ENTREGA_CODIGO_IBGE      VARCHAR2(15) default NULL,
+
+    DATA_SINCRONIZACAO           DATE default NULL,
+    DATA_SINCRONIZACAO_NF        DATE default NULL,
+    DATA_SINCRONIZACAO_RASTREIO  DATE default NULL,
+    LOG_INTEGRACAO               VARCHAR2(4000) default NULL,
+    DATA_SINCRONIZACAO_ENTREGA   DATE default null,
+
+    DESCRITOR_PRE_DEFINIDO_2     VARCHAR(100) default NULL,
+    DESCRITOR_PRE_DEFINIDO_3     VARCHAR(100) default NULL,
+    DESCRITOR_PRE_DEFINIDO_4     VARCHAR(100) default NULL,
+    DESCRITOR_PRE_DEFINIDO_5     VARCHAR(100) default NULL,
+    DESCRITOR_PRE_DEFINIDO_6     VARCHAR(100) default NULL,
+    OPCAO_FORMA_ENTREGA          VARCHAR(150) default NULL,
+    MODALIDADE_VENDA             VARCHAR(50) default NULL,
+    VALOR_TAXA_SERVICO           DECIMAL(10,4) default NULL
+);
+
+CREATE SEQUENCE PEDIDO_SEQ START WITH 1;
+CREATE OR REPLACE TRIGGER PEDIDO_BIR
+BEFORE INSERT ON OPENK_SEMAFORO.PEDIDO
+FOR EACH ROW
+BEGIN
+  SELECT PEDIDO_SEQ.NEXTVAL
+  INTO   :new.ID
+  FROM   dual;
+END;
+
+CREATE TABLE OPENK_SEMAFORO.ITENS_PEDIDO
+(
+    ID                           INTEGER PRIMARY KEY,
+    PEDIDO_ID                    INTEGER NOT NULL,
+    SKU                          VARCHAR2(55) NOT NULL,
+    CODIGO_ERP                   VARCHAR2(55) NOT NULL,
+    QUANTIDADE                   INTEGER NOT NULL,
+    EAN                          VARCHAR2(50) default NULL,
+    VALOR                        NUMBER(9,2) NOT NULL,
+    VALOR_DESCONTO               NUMBER(9,2) default 0 NOT NULL,
+    VALOR_FRETE                  NUMBER(9,2) default 0.0 NOT NULL,
+    FILIAL_EXPEDICAO             VARCHAR2(45) default NULL,
+    FILIAL_FATURAMENTO           VARCHAR2(45) default NULL,
+    CNPJ_FILIAL_VENDA            VARCHAR2(14) default NULL,
+    CODIGO_FILIAL_ERP            VARCHAR(255) default NULL,
+    CODIGO_FILIAL_EXPEDICAO_ERP  VARCHAR(45) default NULL,
+    CODIGO_FILIAL_FATURAMENT_ERP VARCHAR(45) default NULL,
+    VALOR_TAXA_SERVICO           DECIMAL(10,4) default NULL,
+    valor_substituicao_tributaria  NUMBER(15,2) DEFAULT 0,
+    iva                            NUMBER(7,4) DEFAULT 0,
+    icms_intraestadual             NUMBER(7,4) DEFAULT 0,
+    icms_interestadual             NUMBER(7,4) DEFAULT 0,
+    valor_icms_interestadual       NUMBER(15,2) DEFAULT 0,
+    percentual_ipi                 NUMBER(7,4) DEFAULT 0,
+    valor_ipi                      NUMBER(15,2) DEFAULT 0
+);
+
+CREATE SEQUENCE ITENS_PEDIDO_SEQ START WITH 1;
+CREATE OR REPLACE TRIGGER ITENS_PEDIDO_BIR
+BEFORE INSERT ON OPENK_SEMAFORO.ITENS_PEDIDO
+FOR EACH ROW
+BEGIN
+  SELECT ITENS_PEDIDO_SEQ.NEXTVAL
+  INTO   :new.ID
+  FROM   dual;
+END;
+
+CREATE TABLE OPENK_SEMAFORO.ESTOQUE_PRODUTO
+(
+  CODIGO_UNIDADE_DISTRIBUICAO   VARCHAR2(45 BYTE) NOT NULL,
+  CODIGO_ERP                    VARCHAR2(50 BYTE) NOT NULL,
+  QUANTIDADE                    FLOAT(11) NOT NULL,
+  DATA_ATUALIZACAO              DATE     NOT NULL,
+  DATA_SINCRONIZACAO            DATE     DEFAULT NULL,
+  LOJA_ID                       NUMBER DEFAULT NULL
+);
+ALTER TABLE OPENK_SEMAFORO.ESTOQUE_PRODUTO ADD (
+  PRIMARY KEY
+  (CODIGO_UNIDADE_DISTRIBUICAO, CODIGO_ERP)
+  USING INDEX
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                NEXT             1M
+                MINEXTENTS       1
+                MAXEXTENTS       UNLIMITED
+                PCTINCREASE      0
+                BUFFER_POOL      DEFAULT
+                FLASH_CACHE      DEFAULT
+                CELL_FLASH_CACHE DEFAULT
+               )
+  ENABLE VALIDATE);
+
+create table OPENK_SEMAFORO.PRECO_PRODUTO
+(
+    CODIGO_ERP                  VARCHAR2(15) not null,
+    PRECO_ATUAL                 FLOAT        not null,
+    PRECO_LISTA                 FLOAT        not null,
+    PRECO_CUSTO                 FLOAT        not null,
+    DATA_ATUALIZACAO            DATE         not null,
+    DATA_SINCRONIZACAO          DATE         default NULL,
+    CODIGO_EXTERNO_CAMPANHA     VARCHAR2(20) default null,
+    LOJA_ID                     NUMBER DEFAULT NULL
+);
+ALTER TABLE OPENK_SEMAFORO.PRECO_PRODUTO ADD (
+  PRIMARY KEY
+  (CODIGO_ERP)
+  USING INDEX
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                NEXT             1M
+                MINEXTENTS       1
+                MAXEXTENTS       UNLIMITED
+                PCTINCREASE      0
+                BUFFER_POOL      DEFAULT
+                FLASH_CACHE      DEFAULT
+                CELL_FLASH_CACHE DEFAULT
+               )
+  ENABLE VALIDATE);
+
+CREATE TABLE OPENK_SEMAFORO.PRODUTO
+(
+    CODIGO_ERP                  VARCHAR(50) NOT NULL,
+    CODIGO_ERP_SKU              VARCHAR(50) NOT NULL,
+    DATA_ATUALIZACAO            DATE NULL,
+    DATA_SINCRONIZACAO          DATE NULL,
+    DATA_ENVIO_FOTO             DATE null
+);
+ALTER TABLE OPENK_SEMAFORO.PRODUTO ADD (
+  PRIMARY KEY
+  (CODIGO_ERP, CODIGO_ERP_SKU)
+  USING INDEX
+    TABLESPACE USERS
+    PCTFREE    10
+    INITRANS   2
+    MAXTRANS   255
+    STORAGE    (
+                INITIAL          64K
+                NEXT             1M
+                MINEXTENTS       1
+                MAXEXTENTS       UNLIMITED
+                PCTINCREASE      0
+                BUFFER_POOL      DEFAULT
+                FLASH_CACHE      DEFAULT
+                CELL_FLASH_CACHE DEFAULT
+               )
+  ENABLE VALIDATE);
+
+create table openk_semaforo.tipo
+(
+    id int primary key,
+    nome varchar(50)
+);
+
+insert into openk_semaforo.tipo (id, nome) values (1, 'PRODUTO');
+insert into openk_semaforo.tipo (id, nome) values (2, 'ESTOQUE');
+insert into openk_semaforo.tipo (id, nome) values (3, 'PRECO');
+insert into openk_semaforo.tipo (id, nome) values (4, 'FOTO');
+insert into openk_semaforo.tipo (id, nome) values (5, 'CLIENTE');
+insert into openk_semaforo.tipo (id, nome) values (6, 'PEDIDO');
+insert into openk_semaforo.tipo (id, nome) values (7, 'NOTA_FISCAL');
+insert into openk_semaforo.tipo (id, nome) values (8, 'CONDICAO_PAGAMENTO');
+insert into openk_semaforo.tipo (id, nome) values (9, 'REPRESENTANTE');
+insert into openk_semaforo.tipo (id, nome) values (10, 'IMPOSTO');
+insert into openk_semaforo.tipo (id, nome) values (11, 'LISTA_PRECO');
+insert into openk_semaforo.tipo (id, nome) values (12, 'LISTA_PRECO_PRODUTO');
+insert into openk_semaforo.tipo (id, nome) values (13, 'PLANO_PAGAMENTO_CLIENTE');
+
+create table openk_semaforo.semaforo
+(
+    identificador             varchar(100) not null,
+    identificador2            varchar(100) default '' not null,
+    tipo_id                   int,
+    data_alteracao            date default null,
+    data_sincronizacao        date default null,
+    mensagem                  varchar(150) default null,
+    primary key (identificador, identificador2),
+    constraint fk_semaforo_tipo foreign key (tipo_id) references openk_semaforo.tipo (id)
+);</pre>
+        </div>
+        <div style="margin-top:1.2rem;font-weight:700;font-size:.9rem">Lista de Preço para B2B</div>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:.4rem">Script de criação precisa ser validado para o respectivo banco.</p>
+        <div class="qcode-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+          <pre class="code-block qcode">-- Start of DDL Script for Table OPENK_SEMAFORO.PRECO_PRODUTO_B2B
+
+CREATE TABLE preco_produto_b2b
+    (codigo_erp                     VARCHAR2(15 BYTE) NOT NULL,
+    preco_atual                    FLOAT(126) NOT NULL,
+    preco_lista                    FLOAT(126) NOT NULL,
+    preco_custo                    FLOAT(126) NOT NULL,
+    data_atualizacao               DATE NOT NULL,
+    data_sincronizacao             DATE,
+    codigo_externo_campanha        VARCHAR2(20 BYTE),
+    loja_id                        NUMBER(*,0) ,
+    ipi                            FLOAT(126),
+    lista_preco                    VARCHAR2(25 BYTE) NOT NULL)
+  PCTFREE     10
+  PCTUSED     40
+  INITRANS    1
+  MAXTRANS    255
+  TABLESPACE  system
+  STORAGE   (
+    INITIAL     65536
+    NEXT        1048576
+    MINEXTENTS  1
+    MAXEXTENTS  2147483645
+  )
+  NOCACHE
+  MONITORING
+  NOPARALLEL
+  LOGGING
+;
+
+ALTER TABLE preco_produto_b2b
+ADD CONSTRAINT pk_b2b PRIMARY KEY (codigo_erp, lista_preco, loja_id)
+USING INDEX
+  PCTFREE     10
+  INITRANS    2
+  MAXTRANS    255
+  TABLESPACE  system
+  STORAGE   (
+    INITIAL     65536
+    NEXT        1048576
+    MINEXTENTS  1
+    MAXEXTENTS  2147483645
+  )
+/
+
+-- End of DDL Script for Table OPENK_SEMAFORO.PRECO_PRODUTO_B2B</pre>
+        </div>
+      </div>
+
+      <!-- MySQL -->
+      <div class="dbpanel" id="db-1">
+        <p>Abaixo segue o script completo de criação do schema <strong>openk_semaforo</strong> para banco de dados <strong>MySql</strong>, utilizado para controle da integração.</p>
+        <div class="alert warn"><span class="alert-icon">⚠️</span><span>Caso observe alguma falha ou erro, por favor, comunique com o suporte responsável.</span></div>
+        <div class="qcode-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+          <pre class="code-block qcode">drop database openk_semaforo;
+create database openk_semaforo;
+
+create table openk_semaforo.cliente
+(
+    id                              bigint(20) not null auto_increment primary key,
+    nome                            varchar(255) default null,
+    razao_social                    varchar(255) default null,
+    tipo_pessoa                     varchar(1) default null,
+    cpf_cnpj                        varchar(14) default null,
+    email                           varchar(255) default null,
+    rg                              varchar(15) default null,
+    data_nascimento_constituicao    datetime default null,
+    sexo                            varchar(1) default null,
+    orgao                           varchar(5) default null,
+    telefone_residencial            varchar(20) default null,
+    telefone_celular                varchar(20) default null,
+    inscricao_estadual              varchar(25) default null,
+    inscricao_municipal             varchar(25) default null,
+    codigo_representante            varchar(15) default null,
+    codigo_referencia_erp           varchar(20) default null comment 'Codigo do cliente no ERP',
+    end_principal_cep               varchar(8) default null,
+    end_principal_tipologradouro    varchar(20) default null,
+    end_principal_logradouro        varchar(255) default null,
+    end_principal_numero            varchar(20) default null,
+    end_principal_complemento       varchar(255) default null,
+    end_principal_bairro            varchar(255) default null,
+    end_principal_cidade            varchar(255) default null,
+    end_principal_estado            varchar(2) default null,
+    end_principal_referencia_ent    varchar(255) default null,
+    end_principal_codigo_ibge       varchar(15) default null,
+    direcao                         varchar(3) default 'OUT',
+    data_sincronizacao              datetime default null,
+    data_alteracao                  datetime default null,
+    origem_cadastro                 varchar(3) default null,
+    data_cadastro                   datetime default null
+);
+
+create table openk_semaforo.pedido
+(
+    id                          bigint(20) not null auto_increment primary key,
+    pedido_oking_id             bigint(20) not null,
+    pedido_venda_id             varchar(50),
+    pedido_canal                varchar(50),
+    numero_pedido_externo       varchar(50),
+    data_pedido                 datetime not null,
+    status                      varchar(50),
+    cliente_id                  bigint(20) not null,
+    valor                       decimal(9, 2) not null,
+    valor_desconto              decimal(9, 2) default 0.0 not null,
+    valor_frete                 decimal(9, 2) default 0.0 not null,
+    valor_adicional_forma_pagt  decimal(9, 2) default 0.0 not null,
+    data_pagamento              datetime default null,
+    tipo_pagamento              varchar(100) not null,
+    bandeira                    varchar(100) not null,
+    parcelas                    int default 1 not null,
+    condicao_pagamento_erp      varchar(50),
+    opcao_pagamento_erp         varchar(50),
+    codigo_rastreio             varchar(255) default null,
+    data_previsao_entrega       datetime default null,
+    transportadora              varchar(60) default null,
+    modo_envio                  varchar(50) default null,
+    canal_id                    int not null,
+    loja_id                     int default null,
+    codigo_representante        varchar(15) default null,
+    cnpj_intermediador          varchar(15) default null,
+    end_entrega_cep             varchar(8) default null,
+    end_entrega_tipo_logradouro varchar(20) default null,
+    end_entrega_logradouro      varchar(255) default null,
+    end_entrega_numero          varchar(20) default null,
+    end_entrega_complemento     varchar(255) default null,
+    end_entrega_bairro          varchar(255) default null,
+    end_entrega_cidade          varchar(255) default null,
+    end_entrega_estado          varchar(2) default null,
+    end_entrega_referencia_ent  varchar(255) default null,
+    end_entrega_codigo_ibge     varchar(15) default null,
+    data_sincronizacao          datetime default null,
+    data_sincronizacao_nf       datetime default null,
+    data_sincronizacao_rastreio datetime default null,
+    log_integracao              varchar(4000) default null,
+    data_sincronizacao_entrega  datetime default null,
+    descritor_pre_definido_2    varchar(100) default null,
+    descritor_pre_definido_3    varchar(100) default null,
+    descritor_pre_definido_4    varchar(100) default null,
+    descritor_pre_definido_5    varchar(100) default null,
+    descritor_pre_definido_6    varchar(100) default null,
+    opcao_forma_entrega         varchar(150) default null,
+    modalidade_venda            varchar(50) default null,
+    valor_taxa_servico          decimal(10,4) default null,
+    constraint fk_pedido_cliente foreign key (cliente_id)
+        references openk_semaforo.cliente (id)
+);
+
+create table openk_semaforo.itens_pedido
+(
+    id                              bigint(20) auto_increment primary key,
+    pedido_id                       bigint(20) not null,
+    sku                             varchar(55) not null,
+    codigo_erp                      varchar(55) not null,
+    quantidade                      int not null,
+    ean                             varchar(50) null,
+    valor                           decimal(9,2) not null,
+    valor_desconto                  decimal(9,2) default 0 not null,
+    valor_frete                     decimal(9,2) default 0.0 not null,
+    filial_expedicao                varchar(45) default null,
+    filial_faturamento              varchar(45) default null,
+    cnpj_filial_venda               varchar(14) default null,
+    codigo_filial_erp               varchar(255) default null,
+    codigo_filial_expedicao_erp     varchar(45) default null,
+    codigo_filial_faturament_erp    varchar(45) default null,
+    valor_taxa_servico              decimal(10,4) default null,
+    valor_substituicao_tributaria   DECIMAL(15,2) DEFAULT 0,
+    iva                             DECIMAL(7,4) DEFAULT 0,
+    icms_intraestadual              DECIMAL(7,4) DEFAULT 0,
+    icms_interestadual              DECIMAL(7,4) DEFAULT 0,
+    valor_icms_interestadual        DECIMAL(15,2) DEFAULT 0,
+    percentual_ipi                  DECIMAL(7,4) DEFAULT 0,
+    valor_ipi                       DECIMAL(15,2) DEFAULT 0,
+    constraint fk_itens_pedido_pedido foreign key (pedido_id)
+        references openk_semaforo.pedido (id)
+);
+
+create table openk_semaforo.estoque_produto
+(
+    codigo_unidade_distribuicao varchar(45) not null,
+    codigo_erp                  varchar(50) not null,
+    quantidade                  int not null,
+    data_atualizacao            datetime not null,
+    data_sincronizacao          datetime default null,
+    loja_id                     int default null,
+    primary key (codigo_erp, codigo_unidade_distribuicao)
+);
+
+create table openk_semaforo.preco_produto
+(
+    codigo_erp              varchar(50) not null primary key,
+    preco_atual             decimal(9,2) not null,
+    preco_lista             decimal(9,2) not null,
+    preco_custo             decimal(9,2) not null,
+    data_atualizacao        datetime not null,
+    data_sincronizacao      datetime default null,
+    codigo_externo_campanha varchar(20) default null,
+    loja_id                 int default null
+);
+
+create table openk_semaforo.produto
+(
+    codigo_erp          varchar(50) not null primary key,
+    codigo_erp_sku      varchar(50) not null,
+    data_atualizacao    datetime null,
+    data_sincronizacao  datetime null,
+    data_envio_foto     datetime null
+);
+
+create table openk_semaforo.tipo
+(
+    id      int auto_increment primary key,
+    nome    varchar(50)
+);
+
+insert into openk_semaforo.tipo (id, nome) values (1, 'PRODUTO');
+insert into openk_semaforo.tipo (id, nome) values (2, 'ESTOQUE');
+insert into openk_semaforo.tipo (id, nome) values (3, 'PRECO');
+insert into openk_semaforo.tipo (id, nome) values (4, 'FOTO');
+insert into openk_semaforo.tipo (id, nome) values (5, 'CLIENTE');
+insert into openk_semaforo.tipo (id, nome) values (6, 'PEDIDO');
+insert into openk_semaforo.tipo (id, nome) values (7, 'NOTA_FISCAL');
+insert into openk_semaforo.tipo (id, nome) values (8, 'CONDICAO_PAGAMENTO');
+insert into openk_semaforo.tipo (id, nome) values (9, 'REPRESENTANTE');
+insert into openk_semaforo.tipo (id, nome) values (10, 'IMPOSTO');
+insert into openk_semaforo.tipo (id, nome) values (11, 'LISTA_PRECO');
+insert into openk_semaforo.tipo (id, nome) values (12,'LISTA_PRECO_PRODUTO');
+insert into openk_semaforo.tipo (id, nome) values (13, 'PLANO_PAGAMENTO_CLIENTE');
+
+create table openk_semaforo.semaforo
+(
+    identificador       varchar(100) not null,
+    identificador2      varchar(100) not null default '',
+    tipo_id             int,
+    data_alteracao      datetime default null comment 'Data da ultima alteracao',
+    data_sincronizacao  datetime default null comment 'Data da ultima sincronizacao',
+    mensagem            varchar(150) default null,
+    primary key (identificador, identificador2),
+    constraint fk_semaforo_tipo foreign key (tipo_id) references openk_semaforo.tipo (id)
+);</pre>
+        </div>
+      </div>
+
+      <!-- SQL Server -->
+      <div class="dbpanel" id="db-2">
+        <p>Abaixo segue o script completo de criação do schema <strong>openk_semaforo</strong> para banco de dados <strong>SQL Server</strong>, utilizado para controle da integração.</p>
+        <div class="alert warn"><span class="alert-icon">⚠️</span><span>Caso observe alguma falha ou erro, por favor, comunique com o suporte responsável.</span></div>
+        <p style="margin-top:.5rem">Para B2B Lista de Preço deverá ser criado a nova TABELA <strong>[PRECO_PRODUTO_B2B]</strong>:</p>
+        <div class="qcode-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+          <pre class="code-block qcode">create schema openk_semaforo;
+use openk_semaforo;
+
+ALTER AUTHORIZATION ON DATABASE::[openk_semaforo] TO [openk];
+
+create table openk_semaforo.cliente
+(
+    id                              bigint   not null primary key identity,
+    nome                            varchar(255) default null,
+    razao_social                    varchar(255) default null,
+    tipo_pessoa                     varchar(1) default null,
+    cpf_cnpj                        varchar(14) default null,
+    email                           varchar(255) default null,
+    rg                              varchar(15) default null,
+    data_nascimento_constituicao    datetime default null,
+    sexo                            varchar(1) default null,
+    orgao                           varchar(5) default null,
+    telefone_residencial            varchar(20) default null,
+    telefone_celular                varchar(20) default null,
+    inscricao_estadual              varchar(25) default null,
+    inscricao_municipal             varchar(25) default null,
+    codigo_representante            varchar(15) default null,
+    codigo_referencia_erp           varchar(20) default null,
+    end_principal_cep               varchar(8) default null,
+    end_principal_tipologradouro    varchar(20) default null,
+    end_principal_logradouro        varchar(255) default null,
+    end_principal_numero            varchar(20) default null,
+    end_principal_complemento       varchar(255) default null,
+    end_principal_bairro            varchar(255) default null,
+    end_principal_cidade            varchar(255) default null,
+    end_principal_estado            varchar(2) default null,
+    end_principal_referencia_ent    varchar(255) default null,
+    end_principal_codigo_ibge       varchar(15) default null,
+    direcao                         varchar(3) default 'OUT',
+    data_sincronizacao              datetime default null,
+    data_alteracao                  datetime default null,
+    origem_cadastro                 varchar(2) default null,
+    data_cadastro                   datetime default null,
+);
+
+create table openk_semaforo.pedido
+(
+    id                          bigint not null primary key identity,
+    pedido_oking_id             bigint not null,
+    pedido_venda_id             varchar(50),
+    pedido_canal                varchar(50),
+    numero_pedido_externo       varchar(50),
+    data_pedido                 datetime not null,
+    status                      varchar(50),
+    cliente_id                  bigint not null,
+    valor                       decimal(9, 2) not null,
+    valor_desconto              decimal(9, 2) default 0.0 not null,
+    valor_frete                 decimal(9, 2) default 0.0 not null,
+    valor_adicional_forma_pagt  decimal(9, 2) default 0.0 not null,
+    data_pagamento              datetime default null,
+    tipo_pagamento              varchar(100) not null,
+    bandeira                    varchar(100) not null,
+    parcelas                    int default 1 not null,
+    condicao_pagamento_erp      varchar(50),
+    opcao_pagamento_erp         varchar(50),
+    codigo_rastreio             varchar(255) default null,
+    data_previsao_entrega       datetime default null,
+    transportadora              varchar(60) default null,
+    modo_envio                  varchar(50) default null,
+    canal_id                    int not null,
+    loja_id                     int default null,
+    codigo_representante        varchar(15) default null,
+    cnpj_intermediador          varchar(15) default null,
+    end_entrega_cep             varchar(8) default null,
+    end_entrega_tipo_logradouro varchar(20) default null,
+    end_entrega_logradouro      varchar(255) default null,
+    end_entrega_numero          varchar(20) default null,
+    end_entrega_complemento     varchar(255) default null,
+    end_entrega_bairro          varchar(255) default null,
+    end_entrega_cidade          varchar(255) default null,
+    end_entrega_estado          varchar(2) default null,
+    end_entrega_referencia_ent  varchar(255) default null,
+    end_entrega_codigo_ibge     varchar(15) default null,
+    data_sincronizacao          datetime default null,
+    data_sincronizacao_nf       datetime default null,
+    data_sincronizacao_rastreio datetime default null,
+    log_integracao              varchar(4000) default null,
+    data_sincronizacao_entrega  datetime default null,
+    descritor_pre_definido_2    varchar(100) default null,
+    descritor_pre_definido_3    varchar(100) default null,
+    descritor_pre_definido_4    varchar(100) default null,
+    descritor_pre_definido_5    varchar(100) default null,
+    descritor_pre_definido_6    varchar(100) default null,
+    opcao_forma_entrega         varchar(150) default null,
+    modalidade_venda            varchar(50) default null,
+    valor_taxa_servico          decimal(10,4) default null,
+    constraint fk_pedido_cliente foreign key (cliente_id)
+        references openk_semaforo.cliente (id)
+);
+
+create table openk_semaforo.itens_pedido
+(
+    id                              bigint primary key identity,
+    pedido_id                       bigint not null,
+    sku                             varchar(55) not null,
+    codigo_erp                      varchar(55) not null,
+    quantidade                      int not null,
+    ean                             varchar(50) null,
+    valor                           decimal(9,2) not null,
+    valor_desconto                  decimal(9,2) default 0 not null,
+    valor_frete                     decimal(9,2) default 0.0 not null,
+    filial_expedicao                varchar(45) default null,
+    filial_faturamento              varchar(45) default null,
+    cnpj_filial_venda               varchar(14) default null,
+    codigo_filial_erp               varchar(255) default null,
+    codigo_filial_expedicao_erp     varchar(45) default null,
+    codigo_filial_faturament_erp    varchar(45) default null,
+    valor_taxa_servico              decimal(10,4) default null,
+    valor_substituicao_tributaria   decimal(15,2) DEFAULT 0,
+    iva                             decimal(7,4) DEFAULT 0,
+    icms_intraestadual              decimal(7,4) DEFAULT 0,
+    icms_interestadual              decimal(7,4) DEFAULT 0,
+    valor_icms_interestadual        decimal(15,2) DEFAULT 0,
+    percentual_ipi                  decimal(7,4) DEFAULT 0,
+    valor_ipi                       decimal(15,2) DEFAULT 0,
+    constraint fk_itens_pedido_pedido foreign key (pedido_id)
+        references openk_semaforo.pedido (id)
+);
+
+create table openk_semaforo.estoque_produto
+(
+    codigo_unidade_distribuicao varchar(45) not null,
+    codigo_erp                  varchar(50) not null,
+    quantidade                  int not null,
+    data_atualizacao            datetime not null,
+    data_sincronizacao          datetime default null,
+    loja_id                     int default null,
+    primary key (codigo_erp, codigo_unidade_distribuicao)
+);
+
+create table openk_semaforo.preco_produto
+(
+    codigo_erp              varchar(50) not null primary key,
+    preco_atual             decimal(9,2) not null,
+    preco_lista             decimal(9,2) not null,
+    preco_custo             decimal(9,2) not null,
+    data_atualizacao        datetime not null,
+    data_sincronizacao      datetime default null,
+    codigo_externo_campanha varchar(20) default null,
+    loja_id                 int default null
+);
+
+create table openk_semaforo.produto
+(
+    codigo_erp          varchar(50) not null primary key,
+    codigo_erp_sku      varchar(50) not null,
+    data_atualizacao    datetime null,
+    data_sincronizacao  datetime null,
+    data_envio_foto     datetime null
+);
+
+create table openk_semaforo.tipo
+(
+    id      int identity primary key,
+    nome    varchar(50)
+);
+
+insert into openk_semaforo.tipo (id, nome) values (1, 'PRODUTO');
+insert into openk_semaforo.tipo (id, nome) values (2, 'ESTOQUE');
+insert into openk_semaforo.tipo (id, nome) values (3, 'PRECO');
+insert into openk_semaforo.tipo (id, nome) values (4, 'FOTO');
+insert into openk_semaforo.tipo (id, nome) values (5, 'CLIENTE');
+insert into openk_semaforo.tipo (id, nome) values (6, 'PEDIDO');
+insert into openk_semaforo.tipo (id, nome) values (7, 'NOTA_FISCAL');
+insert into openk_semaforo.tipo (id, nome) values (8, 'CONDICAO_PAGAMENTO');
+insert into openk_semaforo.tipo (id, nome) values (9, 'REPRESENTANTE');
+insert into openk_semaforo.tipo (id, nome) values (10, 'IMPOSTO');
+insert into openk_semaforo.tipo (id, nome) values (11, 'LISTA_PRECO');
+insert into openk_semaforo.tipo (id, nome) values (12, 'LISTA_PRECO_PRODUTO');
+insert into openk_semaforo.tipo (id, nome) values (13, 'PLANO_PAGAMENTO_CLIENTE');
+
+create table openk_semaforo.semaforo
+(
+    identificador       varchar(100) not null,
+    identificador2      varchar(100) not null default '',
+    tipo_id             int,
+    data_alteracao      datetime default null,
+    data_sincronizacao  datetime default null,
+    mensagem            varchar(150) default null,
+    primary key (identificador, identificador2),
+    constraint fk_semaforo_tipo foreign key (tipo_id) references openk_semaforo.tipo (id)
+);
+
+-- Lista de Preço B2B
+CREATE TABLE preco_produto_b2b
+    (codigo_erp                    VARCHAR(50) NOT NULL,
+    preco_atual                    decimal(9,2) NOT NULL,
+    preco_lista                    decimal(9,2) NOT NULL,
+    preco_custo                    decimal(9,2) NOT NULL,
+    data_atualizacao               datetime NOT NULL,
+    data_sincronizacao             datetime,
+    codigo_externo_campanha        varchar(20),
+    loja_id                        int NOT NULL,
+    ipi                            float NULL,
+    lista_preco                    VARCHAR(50) NOT NULL,
+    primary key (codigo_erp, lista_preco, loja_id)
+);</pre>
+        </div>
+      </div>
+
+      <!-- FireBird -->
+      <div class="dbpanel" id="db-3">
+        <p>Abaixo segue o script completo de criação do schema <strong>openk_semaforo</strong> para banco de dados <strong>FireBird</strong>, utilizado para controle da integração.</p>
+        <div class="alert warn"><span class="alert-icon">⚠️</span><span>Caso observe alguma falha ou erro, por favor, comunique com o suporte responsável.</span></div>
+        <div class="alert error" style="margin-top:.6rem"><span class="alert-icon">🔴</span><span><strong>ATENÇÃO:</strong> Para funcionar corretamente as tabelas do banco SEMAFORO deve ser criadas dentro so seu schema/arquivo a ser utilizado.</span></div>
+        <p style="margin-top:.6rem">Cria-Schema-do-Banco-SEMAFORO-pelo-iSQL:</p>
+        <div class="code-block" style="margin:.4rem 0"><span class="kw">create database</span> <span class="st">'c:/openk_semaforo.fdb'</span> page_size 8192</div>
+        <p style="margin-top:.5rem">Após criar o Banco assiste o script de criação das tabelas abaixo:</p>
+        <div class="qcode-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+          <pre class="code-block qcode">create table semaforo_cliente
+(
+    id bigint not null primary key,
+    nome varchar(255) default null,
+    razao_social varchar(255) default null,
+    tipo_pessoa varchar(1) default null,
+    cpf_cnpj varchar(14) default null,
+    email varchar(255) default null,
+    rg varchar(15) default null,
+    data_nascimento_constituicao timestamp default null,
+    sexo varchar(1) default null,
+    orgao varchar(5) default null,
+    telefone_residencial varchar(20) default null,
+    telefone_celular varchar(20) default null,
+    inscricao_estadual varchar(25) default null,
+    inscricao_municipal varchar(25) default null,
+    codigo_representante varchar(15) default null,
+    codigo_referencia_erp varchar(20) default null,
+    end_principal_cep varchar(8) default null,
+    end_principal_tipologradouro varchar(20) default null,
+    end_principal_logradouro varchar(255) default null,
+    end_principal_numero varchar(20) default null,
+    end_principal_complemento varchar(255) default null,
+    end_principal_bairro varchar(255) default null,
+    end_principal_cidade varchar(255) default null,
+    end_principal_estado varchar(2) default null,
+    END_PRINCIPAL_REFERENCIA_ENT varchar(255) default null,
+    end_principal_codigo_ibge varchar(15) default null,
+    direcao varchar(3) default 'OUT',
+    data_sincronizacao timestamp default null,
+    data_alteracao timestamp default null,
+    origem_cadastro varchar(3) default null,
+    data_cadastro timestamp default null
+);
+
+CREATE GENERATOR semaforo_cliente_generator;
+
+CREATE TRIGGER semaforo_inc_cliente for semaforo_cliente
+BEFORE INSERT position 0
+AS
+BEGIN
+    new.id = gen_id(semaforo_cliente_generator,1);
+END;
+
+create table semaforo_pedido
+(
+    id bigint not null primary key,
+    pedido_oking_id bigint not null,
+    pedido_venda_id varchar(50),
+    pedido_canal varchar(50),
+    numero_pedido_externo varchar(50),
+    data_pedido timestamp not null,
+    status varchar(50),
+    cliente_id bigint not null,
+    valor decimal(9, 2) not null,
+    valor_desconto decimal(9, 2) default 0.0 not null,
+    valor_frete decimal(9, 2) default 0.0 not null,
+    valor_adicional_forma_pagt decimal(9, 2) default 0.0 not null,
+    data_pagamento timestamp default null,
+    tipo_pagamento varchar(100) not null,
+    bandeira varchar(100) not null,
+    parcelas int default 1 not null,
+    condicao_pagamento_erp varchar(50),
+    opcao_pagamento_erp varchar(50),
+    codigo_rastreio varchar(255) default null,
+    data_previsao_entrega timestamp default null,
+    transportadora varchar(60) default null,
+    modo_envio varchar(50) default null,
+    canal_id int not null,
+    loja_id int default null,
+    codigo_representante varchar(15) default null,
+    cnpj_intermediador varchar(15) default null,
+    end_entrega_cep varchar(8) default null,
+    end_entrega_tipo_logradouro varchar(20) default null,
+    end_entrega_logradouro varchar(255) default null,
+    end_entrega_numero varchar(20) default null,
+    end_entrega_complemento varchar(255) default null,
+    end_entrega_bairro varchar(255) default null,
+    end_entrega_cidade varchar(255) default null,
+    end_entrega_estado varchar(2) default null,
+    end_entrega_referencia_ent varchar(255) default null,
+    end_entrega_codigo_ibge varchar(15) default null,
+    data_sincronizacao timestamp default null,
+    data_sincronizacao_nf timestamp default null,
+    data_sincronizacao_rastreio timestamp default null,
+    log_integracao varchar(4000) default null,
+    data_sincronizacao_entrega timestamp default null,
+    descritor_pre_definido_2 varchar(100) default null,
+    descritor_pre_definido_3 varchar(100) default null,
+    descritor_pre_definido_4 varchar(100) default null,
+    descritor_pre_definido_5 varchar(100) default null,
+    descritor_pre_definido_6 varchar(100) default null,
+    opcao_forma_entrega varchar(150) default null,
+    modalidade_venda varchar(50) default null,
+    valor_taxa_servico decimal(10,4) default null,
+    constraint fk_pedido_cliente foreign key (cliente_id)
+        references semaforo_cliente (id)
+);
+
+CREATE GENERATOR semaforo_pedido_generator;
+
+CREATE TRIGGER semaforo_inc_pedido for semaforo_cliente
+BEFORE INSERT position 0
+AS
+BEGIN
+    new.id = gen_id(semaforo_pedido_generator,1);
+END;
+
+create table semaforo_itens_pedido
+(
+    id bigint primary key,
+    pedido_id bigint not null,
+    sku varchar(55) not null,
+    codigo_erp varchar(55) not null,
+    quantidade int not null,
+    ean varchar(50) DEFAULT null,
+    valor decimal(9,2) not null,
+    valor_desconto decimal(9,2) default 0 not null,
+    valor_frete decimal(9,2) default 0.0 not null,
+    filial_expedicao varchar(45) default null,
+    filial_faturamento varchar(45) default null,
+    cnpj_filial_venda varchar(14) default null,
+    codigo_filial_erp varchar(255) default null,
+    codigo_filial_expedicao_erp varchar(45) default null,
+    codigo_filial_faturament_erp varchar(45) default null,
+    valor_taxa_servico decimal(10,4) default null,
+    valor_substituicao_tributaria  DECIMAL(15,2) DEFAULT 0,
+    iva                            DECIMAL(7,4) DEFAULT 0,
+    icms_intraestadual             DECIMAL(7,4) DEFAULT 0,
+    icms_interestadual             DECIMAL(7,4) DEFAULT 0,
+    valor_icms_interestadual       DECIMAL(15,2) DEFAULT 0,
+    percentual_ipi                 DECIMAL(7,4) DEFAULT 0,
+    valor_ipi                      DECIMAL(15,2) DEFAULT 0,
+    constraint fk_itens_pedido_pedido foreign key (pedido_id)
+        references semaforo_pedido (id)
+);
+
+CREATE GENERATOR semaforo_itens_pedido_generator;
+
+CREATE TRIGGER semaforo_inc_itens_pedido for semaforo_cliente
+BEFORE INSERT position 0
+AS
+BEGIN
+    new.id = gen_id(semaforo_itens_pedido_generator,1);
+END;
+
+create table semaforo_estoque_produto
+(
+    codigo_unidade_distribuicao varchar(45) not null,
+    codigo_erp varchar(50) not null,
+    quantidade int not null,
+    data_atualizacao timestamp not null,
+    data_sincronizacao timestamp default null,
+    loja_id int default null,
+    primary key (codigo_erp, codigo_unidade_distribuicao)
+);
+
+create table semaforo_preco_produto
+(
+    codigo_erp varchar(50) not null primary key,
+    preco_atual decimal(9,2) not null,
+    preco_lista decimal(9,2) not null,
+    preco_custo decimal(9,2) not null,
+    data_atualizacao timestamp not null,
+    data_sincronizacao timestamp default null,
+    codigo_externo_campanha varchar(20) default null,
+    loja_id int default null
+);
+
+create table semaforo_produto
+(
+    codigo_erp varchar(50) not null primary key,
+    codigo_erp_sku varchar(50) not null,
+    data_atualizacao timestamp DEFAULT null,
+    data_sincronizacao timestamp DEFAULT null,
+    data_envio_foto timestamp DEFAULT null
+);
+
+create table semaforo_tipo
+(
+    id int primary key,
+    nome varchar(50)
+);
+
+CREATE GENERATOR semaforo_tipo_generator;
+
+CREATE TRIGGER inc_tipo for semaforo_cliente
+BEFORE INSERT position 0
+AS
+BEGIN
+    new.id = gen_id(semaforo_tipo_generator,1);
+END;
+
+insert into semaforo_tipo (id, nome) values (1, 'PRODUTO');
+insert into semaforo_tipo (id, nome) values (2, 'ESTOQUE');
+insert into semaforo_tipo (id, nome) values (3, 'PRECO');
+insert into semaforo_tipo (id, nome) values (4, 'FOTO');
+insert into semaforo_tipo (id, nome) values (5, 'CLIENTE');
+insert into semaforo_tipo (id, nome) values (6, 'PEDIDO');
+insert into semaforo_tipo (id, nome) values (7, 'NOTA_FISCAL');
+insert into semaforo_tipo (id, nome) values (8, 'CONDICAO_PAGAMENTO');
+insert into semaforo_tipo (id, nome) values (9, 'REPRESENTANTE');
+insert into semaforo_tipo (id, nome) values (10, 'IMPOSTO');
+insert into semaforo_tipo (id, nome) values (11, 'LISTA_PRECO');
+insert into semaforo_tipo (id, nome) values (12,'LISTA_PRECO_PRODUTO');
+insert into semaforo_tipo (id, nome) values (13,'PLANO_PAGAMENTO_CLIENTE');
+
+create table semaforo
+(
+    identificador varchar(100) not null,
+    identificador2 varchar(100) default '',
+    tipo_id int,
+    data_alteracao timestamp default null,
+    data_sincronizacao timestamp default null,
+    mensagem varchar(150) default null,
+    primary key (identificador, identificador2),
+    constraint fk_semaforo_tipo foreign key (tipo_id) references semaforo_tipo (id)
+);</pre>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-db')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-procedures')">Próximo: Procedures →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         5b. PROCEDURES
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-procedures">
+      <div class="section-header">
+        <div class="section-icon">🔩</div>
+        <div>
+          <div class="section-num">Etapa 5 · Sub-seção</div>
+          <div class="section-title-text">Procedures</div>
+          <div class="section-sub">Procedures para processamento de Pedido e Cliente por tipo de banco</div>
+        </div>
+        <button class="btn-next-top" onclick="goTo('sec-modulos')">Próximo: Configuração →</button>
+      </div>
+
+      <ul class="checklist">
+        <li>Abaixo segue os scripts de criação das procedures.</li>
+        <li>As procedures são utilizadas pelo Oking na integração de pedidos, portanto precisam estar definidas da forma abaixo no banco <code>openk_semaforo</code>, caso contrário a integração não funcionará.</li>
+        <li>O ERP deve implementar a lógica da internalização pedido da forma como bem quiser e/ou necessitar.</li>
+        <li>Em cada uma das procedures é retornado um dado que é crucial para a confirmação da integração do pedido, portanto ao implementar a lógica necessária para internalizar o pedido, é mandatório atribuir os valores nas variáveis de retorno.</li>
+        <li>É importante não realizar modificações na estrutura das procedures para que a integração funcione adequadamente, salvo no corpo da procedure onde deve ser implementado a lógica do ERP.</li>
+      </ul>
+
+      <div class="dbtab-bar">
+        <button class="dbtab active" onclick="showDb(this,0)">🔵 Oracle</button>
+        <button class="dbtab" onclick="showDb(this,1)">🟢 MySQL</button>
+        <button class="dbtab" onclick="showDb(this,2)">🔷 SQL Server</button>
+      </div>
+
+      <!-- Oracle -->
+      <div class="dbpanel active" id="db-0">
+
+        <!-- Oracle: Cliente -->
+        <div class="step">
+          <div class="step-head"><div class="step-badge">📋</div>
+            <div style="width:100%">
+              <div class="step-title">Oracle — Cliente</div>
+              <div class="step-body">
+                <p>Objetivo desta procedure é inserir ou atualizar um <strong>CLIENTE</strong> na base de dados do ERP.</p>
+                <div style="background:#fce8e8;color:#9b1c1c;padding:.25rem .75rem;border-radius:4px;font-weight:700;font-size:.82rem;display:inline-block;margin:.75rem 0 .35rem">RASCUNHO</div>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">-- PROCEDURE PROCESSAR CLIENTE
+CREATE OR REPLACE PROCEDURE OPENK_SEMAFORO.SP_PROCESSA_CLIENTE (PEDIDO NUMBER, CLIENTE_ERP OUT VARCHAR)
+IS
+  vEXCEPTION EXCEPTION;
+BEGIN
+	-- SUBSTITUIR OS COMANDOS ABAIXO COM A LOGICA DO ERP
+	SELECT C.ID INTO CLIENTE_ERP FROM OPENK_SEMAFORO.PEDIDO P INNER JOIN OPENK_SEMAFORO.CLIENTE C ON P.CLIENTE_ID = C.ID WHERE P.PEDIDO_ID = PEDIDO;
+	-- FIM DA LOGICA DO ERP
+END SP_PROCESSA_CLIENTE;</pre>
+                </div>
+                <div style="background:#d1fae5;color:#065f46;padding:.25rem .75rem;border-radius:4px;font-weight:700;font-size:.82rem;display:inline-block;margin:.75rem 0 .35rem">EXEMPLO - TOTVS</div>
+                <div style="margin:.5rem 0">
+                  <a href="Procedure_Cliente_Novesete - Exemplo.sql" download style="display:inline-block;background:#5b5bd6;color:#fff;padding:.3rem .9rem;border-radius:4px;font-size:.8rem;font-weight:600;text-decoration:none">Procedure_Cliente_Novesete - Exemplo.sql</a>
+                </div>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">CREATE OR REPLACE PROCEDURE openk_semaforo.SP_PROCESSA_CLIENTE (PEDIDO NUMBER, CLIENTE_ERP OUT VARCHAR)
+IS
+  vEXCEPTION EXCEPTION;
+  P_CODPARCRET NUMBER;
+  P_IDCLIENTE NUMBER;
+  P_ESTADO VARCHAR2(2);
+
+BEGIN
+-- VERIFICA SE O CLIENTE JA ESTA CADASTRADO = CODIGO ERP
+    SELECT  A.CODIGO_REFERENCIA_ERP INTO P_CODPARCRET
+      FROM openk_semaforo.CLIENTE A, 
+           openk_semaforo.pedido p
+     where A.id      = p.cliente_id
+       AND P.PEDIDO_OKING_ID = PEDIDO;
+
+ IF P_CODPARCRET IS NULL THEN
+
+BEGIN
+
+    INSERT INTO NOVESETE.pcclientfv (IMPORTADO,TIPOOPERACAO,CGCENT,CLIENTE,FANTASIA,IEENT,ENDERENT,NUMEROENT,COMPLEMENTOENT,BAIRROENT,MUNICENT,ESTENT,TELENT,CEPENT,EMAILNFE,CODPRACA,CODCIDADEIBGE,endercom,numerocom,complementocom,bairrocom,telcom,municcom,estcom,cepcom,codatv1,CODUSUR1,codpais,CONTRIBUINTE,CONSUMIDORFINAL)
+             SELECT DISTINCT
+                 '1', -- IMPORTADO
+                 'I', -- TIPOOPERACAO                 
+                 
+                 CASE WHEN A.TIPO_PESSOA ='F' 
+                      THEN regexp_replace(LPAD(A.CPF_CNPJ, 11),'([0-9]{3})([0-9]{3})([0-9]{3})','\'\1.\2.\3-\')
+                      ELSE regexp_replace(LPAD(A.CPF_CNPJ, 14),'([0-9]{2})([0-9]{3})([0-9]{3})([0-9]{4})','\'\1.\2.\3/\4-\'')
+                 END, -- CGCENT
+                 
+                 A.RAZAO_SOCIAL, -- CLIENTE
+                 A.NOME, -- FANTASIA
+                 CASE WHEN A.INSCRICAO_ESTADUAL IS NULL THEN 'ISENTO'
+                      ELSE A.INSCRICAO_ESTADUAL
+                 END, -- IEENT
+                 
+                 -- Endereco de Entrega
+                 CASE WHEN p.END_ENTREGA_LOGRADOURO IS NULL THEN '' ELSE SUBSTR(p.END_ENTREGA_LOGRADOURO, 0, 40) END, -- ENDERENT
+                 p.END_ENTREGA_NUMERO, -- NUMEROENT
+                 p.END_ENTREGA_COMPLEMENTO, -- COMPLEMENTOENT
+                 p.END_ENTREGA_BAIRRO, -- BAIRROENT
+                 CASE WHEN p.END_ENTREGA_CIDADE IS NULL THEN '' ELSE SUBSTR(p.END_ENTREGA_CIDADE, 0, 15) END, -- MUNICENT
+                 p.END_ENTREGA_ESTADO, -- ESTENT
+
+                 REPLACE(TRANSLATE(NVL(A.TELEFONE_RESIDENCIAL,A.TELEFONE_CELULAR),'( ) - .',' '), ' ',''), -- TELENT
+                 p.END_ENTREGA_CEP, -- CEPENT
+                 A.EMAIL, -- EMAILNFE
+                 CASE WHEN p.END_ENTREGA_ESTADO = 'RJ' THEN 4210
+                      WHEN p.END_ENTREGA_ESTADO = 'ES' THEN 4208
+                 END, -- CODPRACA
+                 p.END_ENTREGA_CODIGO_IBGE, -- CODCIDADEIBGE
+                 
+
+                 --INICIO ADICIONADO CONFORME ORIENTAÇÃO TOTVS--
+                 CASE WHEN A.END_PRINCIPAL_LOGRADOURO IS NULL THEN '' ELSE SUBSTR(A.END_PRINCIPAL_LOGRADOURO, 0, 40) END, -- endercom
+                 A.END_PRINCIPAL_NUMERO, -- numerocom
+                 A.END_PRINCIPAL_COMPLEMENTO, -- complementocom
+                 A.END_PRINCIPAL_BAIRRO, -- bairrocom
+                 REPLACE(TRANSLATE(NVL(A.TELEFONE_RESIDENCIAL,A.TELEFONE_CELULAR),'( ) - .',' '), ' ',''), -- telcom
+                 CASE WHEN A.END_PRINCIPAL_CIDADE IS NULL THEN '' ELSE SUBSTR(A.END_PRINCIPAL_CIDADE, 0, 15) END, -- municcom
+                 A.END_PRINCIPAL_ESTADO, -- estcom
+                 A.END_PRINCIPAL_CEP, -- cepcom
+                 --FIM CONFORME ORIENTAÇÃO TOTVS--
+                 15, -- codatv1
+                 13, -- CODUSUR1
+                 1058, -- codpais
+                 CASE WHEN A.INSCRICAO_ESTADUAL IS NOT NULL THEN 'S'
+                      WHEN A.INSCRICAO_ESTADUAL IS NULL OR A.INSCRICAO_ESTADUAL = 'ISENTO' THEN 'N'
+                 END, -- CONTRIBUINTE
+                 CASE WHEN A.INSCRICAO_ESTADUAL IS NULL THEN 'S'
+                      WHEN A.INSCRICAO_ESTADUAL IS NOT NULL THEN 'N'
+                 END -- CONSUMIDORFINAL
+
+          FROM openk_semaforo.CLIENTE A,
+               openk_semaforo.pedido p
+         where A.id      = p.cliente_id
+        AND P.PEDIDO_OKING_ID = PEDIDO;
+   commit;
+
+begin
+    -- Chama procedure de Importar Cliente
+    
+    NOVESETE.importarcadastros.importar;
+   commit;
+
+BEGIN
+    -- Seleciona o Codigo do ERP
+        SELECT DISTINCT B.CODCLI    , CLI.ID     , p.END_ENTREGA_ESTADO
+                   into P_CODPARCRET, P_IDCLIENTE, P_ESTADO
+          FROM       NOVESETE.PCCLIENT B, 
+               openk_semaforo.CLIENTE  cli, 
+               openk_semaforo.pedido   p
+         WHERE (CASE WHEN cli.TIPO_PESSOA ='F' 
+                     THEN regexp_replace(LPAD(cli.CPF_CNPJ, 11),'([0-9]{3})([0-9]{3})([0-9]{3})','\'\1.\2.\3-\'')
+                     ELSE regexp_replace(LPAD(cli.CPF_CNPJ, 14),'([0-9]{2})([0-9]{3})([0-9]{3})([0-9]{4})','\'\1.\2.\3/\4-\'')
+                 END)            = B.CGCENT
+           AND cli.id            = p.cliente_id
+           AND P.PEDIDO_OKING_ID = PEDIDO;
+
+    --ATUALIZA CODIGO ERP NO SEMAFORO
+
+    UPDATE openk_semaforo.CLIENTE
+       SET CODIGO_REFERENCIA_ERP = P_CODPARCRET
+     WHERE ID = P_CODPARCRET
+       AND CODIGO_REFERENCIA_ERP IS NULL;
+
+    --INFORMAÇÕES A SEREM INSERIDAS NA TABELA DE PREÇO DO CLIENTE
+    -- SE UF='RJ'
+    IF (P_ESTADO = 'RJ' ) THEN
+        INSERT INTO NOVESETE.PCTABPRCLI (NUMREGIAO, DTULTALTER, CODFUNCULTALTER, CODFILIALNF, CODCLI)
+        SELECT 22 -- NUMREGIAO
+             , TRUNC(SYSDATE) -- DTULTALTER
+             , 13 -- CODFUNCULTALTER
+             , '3' -- CODFILIALNF
+             , P_CODPARCRET -- CODCLI
+        FROM CLIENTE cli
+       WHERE cli.id = P_IDCLIENTE
+        AND NOT EXISTS(SELECT 1
+                         FROM NOVESETE.PCTABPRCLI
+                        WHERE NUMREGIAO = 22
+                          AND CODCLI = P_CODPARCRET
+                          AND CODFILIALNF = '3');
+    END IF;
+    
+    -- SE UF='ES'
+    IF (P_ESTADO = 'ES' ) THEN
+        INSERT INTO NOVESETE.PCTABPRCLI (NUMREGIAO, DTULTALTER, CODFUNCULTALTER, CODFILIALNF, CODCLI)
+        SELECT 21 -- NUMREGIAO
+             , TRUNC(SYSDATE) -- DTULTALTER
+             , 13 -- CODFUNCULTALTER
+             , '3' -- CODFILIALNF
+             , P_CODPARCRET -- CODCLI
+        FROM CLIENTE cli
+       WHERE cli.id = P_IDCLIENTE
+       AND NOT EXISTS(SELECT 1
+                        FROM NOVESETE.PCTABPRCLI
+                       WHERE NUMREGIAO = 21
+                         AND CODCLI = P_CODPARCRET
+                         AND CODFILIALNF = '3');
+    END IF; 
+    
+    -- Tabela Usuário Cliente [PERSONALIZADO]                  
+    INSERT INTO NOVESETE.pcusurcli (CODUSUR, CODCLI, TIPOOPER, ENVIAFV) 
+    SELECT  1108 -- CODUSUR
+          , P_CODPARCRET -- CODCLI
+          , 'E' -- TIPOOPER
+          , 'S' -- ENVIAFV
+      FROM DUAL
+     WHERE  NOT EXISTS(SELECT 1
+                         FROM NOVESETE.pcusurcli
+                        WHERE CODUSUR  = 1108
+                          AND CODCLI   = P_CODPARCRET
+                          AND TIPOOPER = 'E'
+                          AND ENVIAFV  = 'S');
+                       
+    -- RETORNO O NOVO [CLIENTE_ERP] na tabela semaforo
+        CLIENTE_ERP := P_CODPARCRET;
+
+    COMMIT;
+
+END;
+
+END;
+
+END;
+
+ELSE
+
+    --CLIENTE JA POSSUI CODIGO ERP
+    -- RETORNO O NOVO [CLIENTE_ERP] na tabela semaforo
+        CLIENTE_ERP := P_CODPARCRET;
+
+END IF;
+
+END SP_PROCESSA_CLIENTE;</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oracle: Pedido -->
+        <div class="step">
+          <div class="step-head"><div class="step-badge">📋</div>
+            <div style="width:100%">
+              <div class="step-title">Oracle — Pedido</div>
+              <div class="step-body">
+                <p>Objetivo desta procedure é inserir ou atualizar um <strong>PEDIDO</strong> na base de dados do ERP.</p>
+                <div style="background:#fce8e8;color:#9b1c1c;padding:.25rem .75rem;border-radius:4px;font-weight:700;font-size:.82rem;display:inline-block;margin:.75rem 0 .35rem">RASCUNHO</div>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">-- PROCEDURE PROCESSAR PEDIDOS (POSSUI OS ITENS JUNTOS)
+CREATE OR REPLACE PROCEDURE OPENK_SEMAFORO.SP_PROCESSA_PEDIDO (PEDIDO NUMBER, CLIENTE_ERP NUMBER, PEDIDO_ERP OUT NUMBER)
+IS
+  vEXCEPTION EXCEPTION;
+BEGIN
+	-- SUBSTITUIR OS COMANDOS ABAIXO COM A LOGICA DO ERP
+	
+	-- FIM DA LOGICA DO ERP
+END SP_PROCESSA_PEDIDO;</pre>
+                </div>
+                <div style="background:#d1fae5;color:#065f46;padding:.25rem .75rem;border-radius:4px;font-weight:700;font-size:.82rem;display:inline-block;margin:.75rem 0 .35rem">EXEMPLO - TOTVS</div>
+                <div style="margin:.5rem 0">
+                  <a href="Procedure_Pedido_Novesete - Exemplo.sql" download style="display:inline-block;background:#5b5bd6;color:#fff;padding:.3rem .9rem;border-radius:4px;font-size:.8rem;font-weight:600;text-decoration:none">Procedure_Pedido_Novesete - Exemplo.sql</a>
+                </div>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">CREATE OR REPLACE PROCEDURE SP_PROCESSA_PEDIDO (PEDIDO NUMBER, CLIENTE_ERP NUMBER, PEDIDO_ERP OUT NUMBER)
+IS
+  vEXCEPTION EXCEPTION;
+  P_NUMPEDERP NUMBER;
+  P_IMPORTADO NUMBER(1);
+  P_LOG       VARCHAR2(4000);
+  CNPJ_INTERMEDIADOR VARCHAR2(20);
+  CODIGO_PEDIDO_CANAL VARCHAR2(50);
+BEGIN
+
+
+     INSERT INTO {schema_erp}.PCPEDCFV (IMPORTADO, CONDVENDA , NUMPEDRCA, CODUSUR, CGCCLI, DTABERTURAPEDPALM, DTFECHAMENTOPEDPALM, DTENTREGA, CODFILIAL, CODFILIALNF, CODFILIALRETIRA, VLFRETE, CODCOB, CODPLPAG, DTINCLUSAO, CODCLI, ORIGEMPED)
+      SELECT DISTINCT
+          '1',
+          '1',
+          a.PEDIDO_OKING_ID,
+          a.representante_erp,
+          nvl(b.cpf,b.cnpj),
+          (SYSDATE),
+          (SYSDATE),
+          A.DATA_PREVISAO_ENTREGA,
+          (c.CODIGO_FILIAL_FATURAMENTO_ERP),
+          (c.CODIGO_FILIAL_FATURAMENTO_ERP),
+          (c.CODIGO_FILIAL_FATURAMENTO_ERP),
+          a.valor_frete,
+          a.condicao_pagamento_erp,
+          a.opcao_pagamento_erp, --a.parcelas,(trocado por "opcao_pagamento_erp")
+          (sysdate),
+          b.id,
+          'R'
+        FROM openk_semaforo.pedido a,
+             openk_semaforo.cliente b,
+             openk_semaforo.ITENS_PEDIDO C
+
+       WHERE A.ID = C.ID
+          AND A.CLIENTE_ID = B.ID
+          --AND A.DATA_SINCRONIZACAO IS NULL
+          AND A.PEDIDO_OKING_ID = PEDIDO;
+commit;
+
+       INSERT INTO {schema_erp}.PCPEDIFV (NUMPEDRCA, CGCCLI, CODUSUR, DTABERTURAPEDPALM, CODPROD, QT, PVENDA, CODAUXILIAR, CODFILIALRETIRA, NUMSEQ, DTINCLUSAO)
+      SELECT DISTINCT
+          t.PEDIDO_OKING_ID,
+          nvl(o.cpf,o.cnpj),
+          t.representante_erp,
+          (SYSDATE),
+          i.CODIGO_ERP,
+          i.QUANTIDADE,
+          ((i.VALOR)-(i.VALOR_DESCONTO)),
+          i.EAN,
+          i.CODIGO_FILIAL_FATURAMENTO_ERP,
+          row_number() over(order by 1),
+          (SYSDATE)
+        from openk_semaforo.itens_pedido i,
+             openk_semaforo.pedido t,
+             openk_semaforo.cliente o
+
+       where i.pedido_id = t.id
+         and o.id              = t.cliente_id
+         AND t.PEDIDO_OKING_ID = PEDIDO;
+
+commit;
+
+begin
+  -- Call the procedure
+                             --(p_tipoleitura => 1,
+                             --p_datainicial => :p_datainicial,
+                             --p_datafinal => :p_datafinal,
+                             --p_codfilial => :p_codfilial,
+                             --p_tiporeg => :p_tiporeg,
+                             --p_codusur => :p_codusur,
+                             --p_numpedrca => :p_numpedrca)
+
+  --CARREGA VARIAFEL
+
+    Declare
+      Cursor CUR_PEDIDO Is
+      Select CODUSUR, NUMPEDRCA
+      From {schema_erp}.PCPEDCFV
+      WHERE IMPORTADO = 1;
+      REG_PEDIDO CUR_PEDIDO%Rowtype;
+  Begin
+      Open CUR_PEDIDO;
+      Loop
+        Fetch CUR_PEDIDO
+        Into REG_PEDIDO;
+        Exit When
+              CUR_PEDIDO%NotFound;
+
+    {schema_erp}.integradora.importarpedido(  1,
+                    SYSDATE - 30/24/60,
+                    SYSDATE,
+                    NULL,
+                    NULL,
+                    REG_PEDIDO.CODUSUR,
+                    REG_PEDIDO.NUMPEDRCA);
+      End Loop;
+      Close CUR_PEDIDO;
+
+  End;
+
+ SELECT IMPORTADO INTO P_IMPORTADO FROM (
+ SELECT P.IMPORTADO  FROM {schema_erp}.PCPEDCFV P
+     WHERE P.NUMPEDRCA = PEDIDO
+
+     ORDER BY P.DTINCLUSAO DESC)
+     WHERE ROWNUM =1;
+
+    IF P_IMPORTADO = 2 THEN
+
+BEGIN
+
+
+    SELECT U.NUMPED INTO P_NUMPEDERP FROM GMI.PCPEDC U
+     WHERE U.NUMPEDRCA = PEDIDO;
+
+--Depois que acontece a importação do pedido, os campos abaixo da "{schema_erp}..PCPEDC" são atualizados
+    SELECT p.CNPJ_INTERMEDIADOR, p.CODIGO_PEDIDO_CANAL INTO CNPJ_INTERMEDIADOR, CODIGO_PEDIDO_CANAL FROM openk_semaforo.pedido p
+     WHERE p.pedido_id = PEDIDO;
+
+    UPDATE {schema_erp}.PCPEDC PC
+           SET PC.Cnpjintermediador = CNPJ_INTERMEDIADOR,
+               PC.Numpedmktplace = CODIGO_PEDIDO_CANAL
+           WHERE PC.NUMPEDRCA = PEDIDO;
+
+--ATUALIZA CODIGO ERP NO SEMAFORO
+
+    UPDATE openk_semaforo.PEDIDO
+           SET CODIGO_REFERENCIA = P_NUMPEDERP, LOG_INTEGRACAO = NULL
+           WHERE PEDIDO_OKING_ID = PEDIDO
+           AND CODIGO_REFERENCIA IS NULL;
+     COMMIT;
+
+
+-- RETORNO O NOVO [PEDIDO_ERP] na tabela semaforo
+   PEDIDO_ERP := P_NUMPEDERP;
+END;
+
+ELSE
+
+
+BEGIN
+
+ SELECT OBSERVACAO_PC INTO P_LOG FROM (
+ SELECT P.OBSERVACAO_PC  FROM {schema_erp}.PCPEDCFV P
+     WHERE P.NUMPEDRCA = PEDIDO
+
+     ORDER BY P.DTINCLUSAO DESC)
+     WHERE ROWNUM =1;
+
+--ATUALIZA CODIGO ERP NO SEMAFORO
+
+    UPDATE openk_semaforo.PEDIDO
+           SET LOG_INTEGRACAO = P_LOG
+           WHERE PEDIDO_ID = PEDIDO
+           AND CODIGO_REFERENCIA IS NULL;
+
+      COMMIT;
+
+
+
+-- RETORNO O NOVO [PEDIDO_ERP] na tabela semaforo
+   PEDIDO_ERP := NULL;
+
+
+END;
+END IF;
+
+End;
+
+
+
+END SP_PROCESSA_PEDIDO;</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MySQL -->
+      <div class="dbpanel" id="db-1">
+        <div class="step">
+          <div class="step-head"><div class="step-badge">📋</div>
+            <div style="width:100%">
+              <div class="step-title">MySQL — Procedure SP_PROCESSA_PEDIDO</div>
+              <div class="step-body">
+                <div class="alert warn"><span class="alert-icon">⚠️</span><span>O script completo para MySQL é fornecido pela Openk conforme o ERP do cliente. Solicite ao time técnico o script adaptado para o seu ambiente MySQL.</span></div>
+                <p>A estrutura segue o mesmo padrão da versão Oracle, adaptada para sintaxe MySQL:</p>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">-- MySQL: Procedure base para processar pedido
+DELIMITER $$
+CREATE PROCEDURE openk_semaforo.SP_PROCESSA_PEDIDO(
+  IN PEDIDO INT,
+  IN CLIENTE_ERP INT,
+  OUT PEDIDO_ERP INT
+)
+BEGIN
+  -- SUBSTITUIR COM A LOGICA DO ERP
+  
+  -- FIM DA LOGICA
+END$$
+DELIMITER ;</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SQL Server -->
+      <div class="dbpanel" id="db-2">
+        <div class="step">
+          <div class="step-head"><div class="step-badge">📋</div>
+            <div style="width:100%">
+              <div class="step-title">SQL Server — Procedure SP_PROCESSA_PEDIDO</div>
+              <div class="step-body">
+                <div class="alert warn"><span class="alert-icon">⚠️</span><span>O script completo para SQL Server é fornecido pela Openk conforme o ERP do cliente. Solicite ao time técnico o script adaptado para o seu ambiente SQL Server.</span></div>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">-- SQL Server: Procedure base para processar pedido
+CREATE OR ALTER PROCEDURE openk_semaforo.SP_PROCESSA_PEDIDO
+  @PEDIDO INT,
+  @CLIENTE_ERP INT,
+  @PEDIDO_ERP INT OUTPUT
+AS
+BEGIN
+  -- SUBSTITUIR COM A LOGICA DO ERP
+  
+  -- FIM DA LOGICA
+END</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-script-semaforo')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-modulos')">Próximo: Configuração →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         6. CONFIGURAÇÃO DE MÓDULOS
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-modulos">
+      <div class="section-header">
+        <div class="section-icon">🔧</div>
+        <div><div class="section-num">Etapa 6</div><div class="section-title-text">Configuração de Módulos</div></div>
+        <button class="btn-next-top" onclick="goTo('sec-atualizar')">Próximo: Atualizar Versão →</button>
+      </div>
+
+      <!-- ── Estruturas de Consultas ────────────────── -->
+      <div id="subsec-estruturas">
+        <h3 class="subsec-h">📊 Estruturas de Consultas</h3>
+        <div id="tw-estruturas">
+          <div class="dbtab-bar">
+            <button class="dbtab active" onclick="showDb(this,0)">📦 Consulta de Produto</button>
+            <button class="dbtab" onclick="showDb(this,1)">🛒 Consulta de Estoque</button>
+            <button class="dbtab" onclick="showDb(this,2)">💰 Consulta de Preço</button>
+          </div>
+
+          <!-- Produto -->
+          <div class="dbpanel active">
+            <p>Esta consulta contém os principais campos para realizar a catalogação do Produto nos parceiros do OKING.</p>
+            <p style="margin-top:.5rem">Ela trabalha muito bem com a <strong>Query Semáforo</strong>, quando no ERP não possuir um campo que controle as alterações realizadas no produto, assim a query Semáforo, quando executada gera um delta dos produtos alterados reduzindo assim o tráfego de informações.</p>
+            <div class="alert tip" style="margin-top:.75rem"><span class="alert-icon">📗</span><span><strong>Detalhes dos campos:</strong> para verificar o detalhe de cada campo desta query você pode acessar o tópico <strong>Produtos - OKING HUB</strong>.</span></div>
+            <h4 style="font-weight:700;font-size:.9rem;margin:1rem 0 .4rem">▼ Query de Produto</h4>
+            <div class="qcode-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+              <pre class="code-block qcode">select codigo_sku_variacao,
+		   codigo_erp,
+		   codigo_sku_principal,
+		   nome,
+		   codigo_erp_variacao,
+		   agrupador,
+		   ean_13_variacao,
+		   ean_14_variacao,
+		   variacao_opcao_1,
+		   variacao_opcao_valor_1,
+		   variacao_opcao_2,
+		   variacao_opcao_valor_2,
+		   variacao_opcao_3,
+		   variacao_opcao_valor_3,
+		   descricao,
+		   palavra_chave,
+		   meta_descricao,
+		   quantidade_minima,
+		   quantidade_caixa,
+		   multiplo,
+		   ativo,
+		   peso,
+		   volume,
+		   largura,
+		   altura,
+		   comprimento,
+		   marca_codigo,
+		   marca_descricao,
+		   fabricante_codigo,
+		   fabricante_link_imagem,
+		   medida_descricao,
+		   medida_codigo,
+		   medida_sigla,
+		   codigo_categoria_n1,
+		   nome_categoria_n1,
+		   codigo_categoria_n2,
+		   nome_categoria_n2,
+		   codigo_categoria_n3,
+		   nome_categoria_n3,
+		   codigo_categoria_n4,
+		   nome_categoria_n4,
+		   modelo,
+		   meses_garantia,
+		   ncm, 
+		   ipi, 
+		   estoque_minimo,
+		   data_desativacao,
+		   data_alteracao,
+		   data_sincronizacao, 
+		   tempo_adicional_entrega,
+		   adicional_conteudo_1,
+		   adicional_descricao_1,
+		   caracteristica_nome,
+		   caracteristica_valor,
+		   data_desativacao_caracteristica    	
+	  FROM [TBL_PRODUTO]   p    
+ LEFT JOIN [TBL_MARCA]     m on m.id        = p.id_marca
+ LEFT JOIN [TBL_UNIDADE]   u on u.unidade   = p.unidadesaida
+ LEFT JOIN [TBL_GRUPO]     g on g.codgrupo  = p.codgrupo
+ LEFT JOIN [TBL_SUBGRUPO] sg on sg.codgrupo = p.codgrupo and sg.codsubgrupo = p.codsubgrupo
+ LEFT JOIN [TBL_N1]       N1 on N1.id       = p.N1_codigo
+     WHERE [SUAS CONDICOES]</pre>
+            </div>
+            <h4 style="font-weight:700;font-size:.9rem;margin:1rem 0 .4rem">▼ Query Semáforo</h4>
+            <div class="qcode-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+              <pre class="code-block qcode">MERGE INTO OPENK_SEMAFORO.PRODUTO prod_semaforo 
+USING (SELECT P.CODIGO_ERP, P.CODIGO_ERP_VARIACAO, P.CODFAB, P.DTULTALTER, P.DTULTALTCAD
+       , (select MAX(pctab.DTULTATUPVENDA) 
+           from lojaexemplo.pctabpr pctab 
+           where pctab.codprod = P.CODIGO_ERP) as DTULTATUPVENDA
+     FROM OPENK_SEMAFORO.VIEW_CAPA_PRODUTO P
+  LEFT JOIN OPENK_SEMAFORO.PRODUTO PR ON PR.CODIGO_ERP = P.CODIGO_ERP
+    WHERE (P.DTULTALTER >= COALESCE(PR.DATA_ATUALIZACAO, P.DTULTALTER) 
+OR P.DTULTALTCAD >= COALESCE(PR.DATA_ATUALIZACAO, P.DTULTALTCAD))
+AND P.CODFAB IS NOT NULL
+GROUP BY P.CODIGO_ERP, P.CODIGO_ERP_VARIACAO, P.CODFAB, P.DTULTALTER, P.DTULTALTCAD
+) prod_client ON (prod_semaforo.codigo_erp = prod_client.CODIGO_ERP) 
+
+WHEN MATCHED THEN 
+UPDATE SET
+  prod_semaforo.data_atualizacao = COALESCE(GREATEST(prod_client.DTULTALTER, prod_client.DTULTALTCAD, prod_client.DTULTATUPVENDA),SYSDATE)
+
+WHEN NOT MATCHED THEN
+INSERT (CODIGO_ERP, CODIGO_ERP_SKU, DATA_ATUALIZACAO, DATA_SINCRONIZACAO)
+VALUES (prod_client.CODIGO_ERP, prod_client.CODIGO_ERP_VARIACAO, SYSDATE, SYSDATE)</pre>
+            </div>
+          </div>
+
+          <!-- Estoque -->
+          <div class="dbpanel">
+            <p>Esta consulta contém os principais campos necessários para realizar a atualização do Estoque nos parceiros do OKING.</p>
+            <p style="margin-top:.5rem">Ela trabalha muito bem com a <strong>Query Semáforo</strong>, assim a query Semáforo, quando executada gera um delta dos estoques alterados reduzindo assim o tráfego de informações.</p>
+            <div class="alert tip" style="margin-top:.75rem"><span class="alert-icon">📗</span><span><strong>Detalhes dos campos:</strong> para verificar o detalhe de cada campo desta query você pode acessar o tópico <strong>Produtos - OKING HUB</strong>.</span></div>
+            <h4 style="font-weight:700;font-size:.9rem;margin:1rem 0 .4rem">▼ Query de Estoque</h4>
+            <div class="alert warn" style="margin-bottom:.5rem"><span class="alert-icon">⚠️</span><span>Atenção: Ao utilizar a <strong>Query Semáforo</strong>, não há necessidade de alterar essa query</span></div>
+            <div class="qcode-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+              <pre class="code-block qcode">   SELECT ep.CODIGO_ERP as "sku"
+        , ep.QUANTIDADE AS "quantidade"
+        , ep.CODIGO_UNIDADE_DISTRIBUICAO as "deposito"
+        , ep.DATA_ATUALIZACAO 
+        , ep.DATA_SINCRONIZACAO
+     FROM OPENK_SEMAFORO.ESTOQUE_PRODUTO ep
+LEFT JOIN OPENK_SEMAFORO.semaforo s on s.identificador  = ep.CODIGO_ERP
+                                   and s.identificador2 = ep.CODIGO_UNIDADE_DISTRIBUICAO
+    WHERE ep.DATA_ATUALIZACAO >= coalesce(s.data_alteracao , ep.DATA_ATUALIZACAO)
+      AND ep.LOJA_ID = 2
+UNION 
+   SELECT ep.CODIGO_ERP as "sku"
+        , ep.QUANTIDADE AS "quantidade"
+        , ep.CODIGO_UNIDADE_DISTRIBUICAO as "deposito"
+        , ep.DATA_ATUALIZACAO 
+        , ep.DATA_SINCRONIZACAO
+     FROM OPENK_SEMAFORO.ESTOQUE_PRODUTO ep
+    WHERE ep.LOJA_ID = 2
+      AND NOT EXISTS  (SELECT 1 
+                         FROM OPENK_SEMAFORO.semaforo s 
+                        WHERE s.identificador  = ep.CODIGO_ERP
+                          AND s.identificador2 = ep.CODIGO_UNIDADE_DISTRIBUICAO)</pre>
+            </div>
+            <h4 style="font-weight:700;font-size:.9rem;margin:1rem 0 .4rem">▼ View de Estoque</h4>
+            <p style="font-size:.82rem;color:var(--muted)">Caso sua regra para obter o Estoque seja complexa e envolva várias tabelas, sugerimos a criação de uma VIEW para que o comando da <strong>Query Semáforo</strong>, fique mais claro.</p>
+            <h4 style="font-weight:700;font-size:.9rem;margin:1rem 0 .4rem">▼ Query Semáforo</h4>
+            <div class="qcode-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+              <pre class="code-block qcode">    MERGE INTO OPENK_SEMAFORO.ESTOQUE_PRODUTO est_semaforo 
+    USING (    
+             select distinct res.codprod AS "CODIGO_ERP"
+          ,case when res.quantidade &lt;0 then 0 else res.quantidade end  AS "QUANTIDADE"
+          ,'lojaexemplo-online-ltda-iv-1' AS "CODIGO_UNIDADE_DISTRIBUICAO"
+          ,'' AS "data_alteracao"
+           ,0 AS "variation_id"
+               from openk_semaforo.view_estoque res
+         inner join OPENK_SEMAFORO.VIEW_CAPA_PRODUTO P on p.codigo_erp = res.codprod
+    ) estoque_prod 
+    ON (    est_semaforo.codigo_erp = estoque_prod.CODIGO_ERP 
+        AND est_semaforo.LOJA_ID    = 1 
+        AND estoque_prod.CODIGO_UNIDADE_DISTRIBUICAO = est_semaforo.CODIGO_UNIDADE_DISTRIBUICAO
+       )
+    WHEN MATCHED THEN 
+        UPDATE 
+           SET est_semaforo.data_atualizacao = SYSDATE,
+               est_semaforo.quantidade       = estoque_prod.QUANTIDADE
+         WHERE est_semaforo.quantidade      &lt;&gt; estoque_prod.QUANTIDADE
+           AND est_semaforo.LOJA_ID          = 1
+    WHEN NOT MATCHED THEN
+    INSERT (CODIGO_UNIDADE_DISTRIBUICAO, CODIGO_ERP, QUANTIDADE, DATA_ATUALIZACAO, DATA_SINCRONIZACAO, LOJA_ID) 
+    VALUES (estoque_prod.CODIGO_UNIDADE_DISTRIBUICAO,estoque_prod.CODIGO_ERP, estoque_prod.QUANTIDADE, SYSDATE, SYSDATE, 1)</pre>
+            </div>
+          </div>
+
+          <!-- Preço -->
+          <div class="dbpanel">
+            <p>Esta consulta contém os principais campos necessários para realizar a atualização do Preço nos parceiros do OKING.</p>
+            <p style="margin-top:.5rem">Ela trabalha muito bem com a <strong>Query Semáforo</strong>, assim a query Semáforo, quando executada gera um delta dos estoques alterados reduzindo assim o tráfego de informações.</p>
+            <div class="alert tip" style="margin-top:.75rem"><span class="alert-icon">📗</span><span><strong>Detalhes dos campos:</strong> para verificar o detalhe de cada campo desta query você pode acessar o tópico <strong>Produtos - OKING HUB</strong>.</span></div>
+            <h4 style="font-weight:700;font-size:.9rem;margin:1rem 0 .4rem">▼ Query de Preço</h4>
+            <div class="alert warn" style="margin-bottom:.5rem"><span class="alert-icon">⚠️</span><span>Atenção: Ao utilizar a <strong>Query Semáforo</strong>, não há necessidade de alterar essa query.</span></div>
+            <div class="qcode-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+              <pre class="code-block qcode">select P.CODIGO_ERP AS "sku"
+      ,P.PRECO_ATUAL AS "preco_por"
+      ,P.PRECO_LISTA AS "preco_de"
+      ,P.PRECO_CUSTO AS "preco_custo"
+      ,P.codigo_externo_campanha AS "lista_preco"
+      ,P.DATA_ATUALIZACAO AS "data_alteracao" 
+ from OPENK_SEMAFORO.PRECO_PRODUTO P
+ inner join openk_semaforo.SEMAFORO s on s.IDENTIFICADOR  = TO_CHAR(p.CODIGO_ERP)
+                                      and s.IDENTIFICADOR2 = P.codigo_externo_campanha
+ WHERE P.DATA_ATUALIZACAO >= COALESCE(S.DATA_sincronizacao,S.DATA_ALTERACAO)
+ union
+ select P.CODIGO_ERP AS "sku"
+       ,P.PRECO_ATUAL AS "preco_por"
+       ,P.PRECO_LISTA AS "preco_de"
+       ,P.PRECO_CUSTO AS "preco_custo"
+       ,P.codigo_externo_campanha AS "lista_preco"
+       ,P.DATA_ATUALIZACAO AS "data_alteracao" 
+ from OPENK_SEMAFORO.PRECO_PRODUTO P
+ where not exists 
+   (select 1 from OPENK_SEMAFORO.SEMAFORO s where s.IDENTIFICADOR  = TO_CHAR(p.CODIGO_ERP)
+   and s.IDENTIFICADOR2 = P.codigo_externo_campanha)</pre>
+            </div>
+            <h4 style="font-weight:700;font-size:.9rem;margin:1rem 0 .4rem">▼ View de Preço</h4>
+            <p style="font-size:.82rem;color:var(--muted)">Caso sua regra para obter o Preço seja complexa e envolva várias tabelas, sugerimos a criação de uma VIEW para que o comando da <strong>Query Semáforo</strong>, fique mais claro.</p>
+            <h4 style="font-weight:700;font-size:.9rem;margin:1rem 0 .4rem">▼ Query Semáforo</h4>
+            <div class="qcode-wrap">
+              <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+              <pre class="code-block qcode">    MERGE INTO OPENK_SEMAFORO.PRECO_PRODUTO preco_semaforo 
+    USING (    
+           select tab.codprod,
+          trunc(tab.pvenda1,2) AS precode,
+          TRUNC(tab.pvenda1 - (tab.pvenda1 * OPENK_SEMAFORO.obter_desconto(tab.codprod)), 2) AS precopor,
+          tab.dtultaltpvenda as dataalteracao,
+          'lojaexemplo01-01' AS listapreco
+         from lojaexemplo.pctabpr tab,
+            lojaexemplo.pcprodut prod
+        where tab.codprod = prod.codprod
+        and prod.ENVIAECOMMERCE = upper('S')
+        and prod.dtexclusao is null             
+        and numregiao in (33)
+        and tab.pvenda1 IS NOT NULL
+        and prod.ACEITAVENDAFRACAO not in 'S'
+    ) preco 
+    ON (    preco_semaforo.CODIGO_ERP = preco.codprod 
+        AND preco_semaforo.LOJA_ID    = 1
+       )
+    WHEN MATCHED THEN 
+        UPDATE 
+           SET preco_semaforo.data_atualizacao = SYSDATE,
+               preco_semaforo.PRECO_ATUAL       = preco.precopor,
+               preco_semaforo.PRECO_LISTA       = preco.precode,
+               preco_semaforo.PRECO_CUSTO       = preco.precopor
+         WHERE preco_semaforo.PRECO_ATUAL      &lt;&gt; preco.precopor
+           AND preco_semaforo.LOJA_ID          = 1
+    WHEN NOT MATCHED THEN
+    INSERT (CODIGO_ERP, PRECO_ATUAL, PRECO_LISTA,PRECO_CUSTO,DATA_ATUALIZACAO ,DATA_SINCRONIZACAO ,LOJA_ID,codigo_externo_campanha) 
+    VALUES (preco.codprod, preco.precopor,preco.precode,preco.precopor,sysdate, sysdate,1, preco.listapreco)</pre>
+            </div>
+          </div>
+        </div><!-- /tw-estruturas -->
+      </div><!-- /subsec-estruturas -->
+
+      <!-- ── OKING HUB ───────────────────────────────── -->
+      <div id="subsec-oking-hub" style="margin-top:2rem">
+        <h3 class="subsec-h">🏷️ OKING HUB</h3>
+        <div id="tw-oking-hub">
+          <div class="dbtab-bar">
+            <button class="dbtab active" onclick="showDb(this,0)">🏪 Produtos - OKING HUB</button>
+            <button class="dbtab" onclick="showDb(this,1)">📦 Estoque - OKING HUB</button>
+            <button class="dbtab" onclick="showDb(this,2)">💲 Preço - OKING HUB</button>
+          </div>
+
+          <!-- Produtos OKING HUB -->
+          <div class="dbpanel active">
+            <p>Nesta página vamos conhecer os campos necessários para o envio de produtos para Plataforma através do OKING.</p>
+            <ul class="checklist" style="margin-top:.5rem">
+              <li>Necessário um comando SQL que consulte os produtos com todos os dados dos produtos que serão passados para a <strong>plataforma</strong>.</li>
+              <li>Os dados que a consulta deve retornar estão logo abaixo.</li>
+            </ul>
+            <div class="alert tip"><span class="alert-icon">📗</span><span><strong>Fique atento:</strong> lembrando que a consulta deve retornar <strong>TODOS</strong> os campos, porém é necessário atribuir <strong>valor</strong> apenas aos que estão marcados como <span class="obrig">Obrigatório</span></span></div>
+            <table class="field-table">
+              <thead><tr><th>Campo</th><th>Tipo</th><th>Opcional</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td>CODIGO_SKU</td><td>STRING(50)</td><td><span class="obrig">Obrigatório</span></td><td>SKU - <em>Único</em> da variação do Produto;<br>* Se não possui variação informar o mesmo valor do campo [CODIGO_SKU_PRINCIPAL]</td></tr>
+                <tr><td>CODIGO_ERP</td><td>STRING(50)</td><td><span class="obrig">Obrigatório</span></td><td>Identificador do produto no ERP<br>* ID do produto no ERP, geralmente utilizado para gerar o pedido</td></tr>
+                <tr><td>CODIGO_SKU_PRINCIPAL</td><td>STRING(50)</td><td><span class="obrig">Obrigatório</span></td><td>Código do produto (SKU PAI)</td></tr>
+                <tr><td>CODIGO_ERP_VARIACAO</td><td>STRING(50)</td><td><span class="obrig">Obrigatório</span></td><td>Codigo ERP - <em>Único</em> da variação do Produto<br>* Se não possui variação informar o mesmo valor do campo [codigo_erp]</td></tr>
+                <tr><td>NOME</td><td>STRING(140)</td><td><span class="obrig">Obrigatório</span></td><td>Nome do produto</td></tr>
+                <tr><td>DESCRICAO</td><td>longtext</td><td><span class="obrig">Obrigatório</span></td><td>Descrição detalhada do produto</td></tr>
+                <tr><td>AGRUPADOR</td><td>STRING(60)</td><td><span class="opc">Opcional</span></td><td>Agrupador do Produto, quando não possuem as variações no ERP.<br>Mas deseja que produtos seja agrupados</td></tr>
+                <tr><td>EAN_13_VARIACAO</td><td>string(20)</td><td><span class="obrig">Obrigatório</span></td><td>EAN 13 do produto</td></tr>
+                <tr><td>EAN_14_VARIACAO</td><td>string(20)</td><td><span class="opc">Opcional</span></td><td>EAN 14 do Produto</td></tr>
+                <tr><td>VARIACAO_OPCAO_1</td><td>STRING(100)</td><td><span class="opc">Opcional</span></td><td>Primeira variação do Produto.<br>veja como preencher no tópico: <strong>VARIAÇÃO - Preenchimento</strong></td></tr>
+                <tr><td>VARIACAO_OPCAO_VALOR_1</td><td>STRING(60)</td><td><span class="opc">Opcional</span></td><td>Opção da Primeira variação do Produto.<br>veja como preencher no tópico: <strong>VARIAÇÃO - Preenchimento</strong></td></tr>
+                <tr><td>VARIACAO_OPCAO_2</td><td>STRING(100)</td><td><span class="opc">Opcional</span></td><td>Segunda variação do Produto.<br>veja como preencher no tópico: <strong>VARIAÇÃO - Preenchimento</strong></td></tr>
+                <tr><td>VARIACAO_OPCAO_VALOR_2</td><td>STRING(60)</td><td><span class="opc">Opcional</span></td><td>Opção da Segunda variação do Produto.<br>veja como preencher no tópico: <strong>VARIAÇÃO - Preenchimento</strong></td></tr>
+                <tr><td>VARIACAO_OPCAO_3</td><td>STRING(100)</td><td><span class="opc">Opcional</span></td><td>Terceira variação do Produto.<br>veja como preencher no tópico: <strong>VARIAÇÃO - Preenchimento</strong></td></tr>
+                <tr><td>VARIACAO_OPCAO_VALOR_3</td><td>STRING(60)</td><td><span class="opc">Opcional</span></td><td>Opção da Terceira variação do Produto.<br>veja como preencher no tópico: <strong>VARIAÇÃO - Preenchimento</strong></td></tr>
+                <tr><td>METAKEYWORD</td><td>string(400)</td><td><span class="opc">Opcional</span></td><td>MetaKeyWord do produto</td></tr>
+                <tr><td>METADESCRIPTION</td><td>string(400)</td><td><span class="opc">Opcional</span></td><td>MetaDescription do produto</td></tr>
+                <tr><td>QUANTIDADE_MINIMA</td><td>INTEGER(11)</td><td><span class="obrig">Obrigatório</span></td><td>Quantidade Mínima a ser vendida.</td></tr>
+                <tr><td>QUANTIDADE_CAIXA</td><td>INTEGER(11)</td><td><span class="obrig">Obrigatório</span></td><td>Quantidade de produtos contidos em caixa.</td></tr>
+                <tr><td>MULTIPLO</td><td>Bit(1)</td><td><span class="obrig">Obrigatório</span></td><td>Se o produto é venda múltipla.</td></tr>
+                <tr><td>ATIVO</td><td>Bit(1)</td><td><span class="obrig">Obrigatório</span></td><td>Define se o produto está ativo ou não;</td></tr>
+                <tr><td>PESO</td><td>DECIMAL(12,3)</td><td><span class="obrig">Obrigatório</span></td><td>Peso do produto</td></tr>
+                <tr><td>VOLUME</td><td>DECIMAL(11)</td><td><span class="obrig">Obrigatório</span></td><td>Volume do produto</td></tr>
+                <tr><td>LARGURA</td><td>DECIMAL(10,2)</td><td><span class="obrig">Obrigatório</span></td><td>Largura do produto</td></tr>
+                <tr><td>ALTURA</td><td>DECIMAL(15,6)</td><td><span class="obrig">Obrigatório</span></td><td>Altura do Produto</td></tr>
+                <tr><td>COMPRIMENTO</td><td>DECIMAL(15,6)</td><td><span class="obrig">Obrigatório</span></td><td>Comprimento do Produto</td></tr>
+                <tr><td>MARCA_CODIGO</td><td>STRING(15)</td><td><span class="obrig">Obrigatório</span></td><td>Código da marca dentro do ERP.</td></tr>
+                <tr><td>MARCA_DESCRICAO</td><td>STRING(100)</td><td><span class="obrig">Obrigatório</span></td><td>Descrição da Marca</td></tr>
+                <tr><td>MARCA_LINK_IMAGEM</td><td>STRING(100)</td><td><span class="desab">DESABILITADO</span></td><td>Link da Imagem da Marca</td></tr>
+                <tr><td>IMAGEM_BASE64</td><td>text</td><td><span class="desab">DESABILITADO</span></td><td>Somente se o formato da imagem da Marca for em Hexadecimal.</td></tr>
+                <tr><td>FABRICANTE_CODIGO</td><td>STRING(15)</td><td><span class="obrig">Obrigatório</span></td><td>Código do Fabricante dentro do ERP.<br>* Se não possui, preencher com o mesmo valor de marca;</td></tr>
+                <tr><td>FABRICANTE_DESCRICAO</td><td>STRING(100)</td><td><span class="desab">DESABILITADO</span></td><td>Descrição do Fabricante.<br>* Se não possui, preencher com o mesmo valor de marca;</td></tr>
+                <tr><td>FABRICANTE_LINK_IMAGEM</td><td>STRING(100)</td><td><span class="obrig">Obrigatório</span></td><td>Link da Imagem de Marca.<br>* Se não possui, preencher com o mesmo valor de marca;</td></tr>
+                <tr><td>MEDIDA_DESCRICAO</td><td>STRING(25)</td><td><span class="obrig">Obrigatório</span></td><td>Descrição da Unidade de medida.<br>Ex: Unidade / Caixa</td></tr>
+                <tr><td>MEDIDA_CODIGO</td><td>STRING(4)</td><td><span class="obrig">Obrigatório</span></td><td>Código da Unidade de Medida, dentro do ERP</td></tr>
+                <tr><td>MEDIDA_SIGLA</td><td>string(3)</td><td><span class="obrig">Obrigatório</span></td><td>Sigla da Unidade de Medida. Ex: UN / CX</td></tr>
+                <tr><td>CODIGO_CATEGORIA_N1</td><td>STRING(80)</td><td><span class="obrig">Obrigatório</span></td><td>Categoria N1<br><em>Código Categoria de Nível 1.</em><br>Departamento, seção, categoria, sub-categoria, etc;</td></tr>
+                <tr><td>NOME_CATEGORIA_N1</td><td>STRING(80)</td><td><span class="obrig">Obrigatório</span></td><td>Categoria N1<br>Nome da Categoria de Nível 1.</td></tr>
+                <tr><td>CODIGO_CATEGORIA_N2</td><td>STRING(15)</td><td><span class="obrig">Obrigatório</span></td><td>Categoria N2<br><em>Código Categoria de Nível 2.</em><br>Departamento, seção, categoria, sub-categoria, etc;</td></tr>
+                <tr><td>NOME_CATEGORIA_N2</td><td>STRING(70)</td><td><span class="obrig">Obrigatório</span></td><td>Categoria N2<br>Nome da Categoria de Nível 2.</td></tr>
+                <tr><td>CODIGO_CATEGORIA_N3</td><td>STRING(15)</td><td><span class="obrig">Obrigatório</span></td><td>Categoria N3<br><em>Código Categoria de Nível 3.</em><br>Departamento, seção, categoria, sub-categoria, etc;</td></tr>
+                <tr><td>NOME_CATEGORIA_N3</td><td>STRING(50)</td><td><span class="obrig">Obrigatório</span></td><td>Categoria N3<br>Nome da Categoria de Nível 3.</td></tr>
+                <tr><td>CODIGO_CATEGORIA_N4</td><td>STRING(50)</td><td><span class="obrig">Obrigatório</span></td><td>Categoria N4<br><em>Código Categoria de Nível 4.</em><br>Departamento, seção, categoria, sub-categoria, etc;</td></tr>
+                <tr><td>NOME_CATEGORIA_N4</td><td>STRING(50)</td><td><span class="obrig">Obrigatório</span></td><td>Categoria N4<br>Nome da Categoria de Nível 4.</td></tr>
+                <tr><td>MODELO</td><td>STRING(50)</td><td><span class="obrig">Obrigatório</span></td><td>Modelo do produto</td></tr>
+                <tr><td>MESES_GARANTIA</td><td>INTEGER(11)</td><td><span class="obrig">Obrigatório</span></td><td>Quantidade de meses de garantia do produto.</td></tr>
+                <tr><td>NCM</td><td>STRING(50)</td><td>—</td><td>NCM do Produto.</td></tr>
+                <tr><td>IPI</td><td>DECIMAL(12,4)</td><td><span class="obrig">Obrigatório</span></td><td>IPI do produto.</td></tr>
+                <tr><td>ESTOQUE_MINIMO</td><td>INTEGER(11)</td><td>—</td><td>Estoque mínimo do produto.</td></tr>
+                <tr><td>DATA_DESATIVACAO</td><td>DATETIME</td><td>—</td><td>Se o produto está desativado, informar data de desativação.</td></tr>
+                <tr><td>DATA_ALTERACAO</td><td>DATETIME</td><td>—</td><td>Data em que o produto foi alterado.</td></tr>
+                <tr><td>DATA_SINCRONIZACAO</td><td>DATETIME</td><td>—</td><td>Data em que o produto foi sincronizado (Integrado)</td></tr>
+                <tr><td>TEMPO_ADICIONAL_ENTREGA</td><td>INTEGER(11)</td><td><span class="obrig">Obrigatório</span></td><td>Tempo adicional para a entrega do produto (CrossDocking)</td></tr>
+                <tr><td>ADICIONA_DESCRICAO_1</td><td>STRING(5000)</td><td><span class="obrig">Obrigatório</span></td><td>Título/descrição da informação adicional (outra descrição), para complementar as informações do site. Ex: Ficha técnica, Conteúdo da embalagem</td></tr>
+                <tr><td>ADICIONA_CONTEUDO_1</td><td>STRING(5000)</td><td><span class="obrig">Obrigatório</span></td><td>Conteúdo.<br>** Se necessário poderá ser criado novas descrições.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Estoque OKING HUB -->
+          <div class="dbpanel">
+            <p>Nesta página vamos conhecer os campos necessários para o envio de estoque para Plataforma através do OKING.</p>
+            <ul class="checklist" style="margin-top:.5rem">
+              <li>Necessário um comando SQL que consulte os estoques que serão passados para a <strong>plataforma</strong>.</li>
+              <li>Os dados que a consulta deve retornar estão logo abaixo.</li>
+            </ul>
+            <div class="alert tip"><span class="alert-icon">🚚</span><span><strong>Fique atento:</strong> Lembrando que a consulta deve retornar <strong>TODOS</strong> os campos, porém é necessário atribuir <strong>valor</strong> apenas aos que estão marcados como <span class="obrig">Obrigatório</span></span></div>
+            <table class="field-table">
+              <thead><tr><th>Campo</th><th>Tipo</th><th>Opcional</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td>CODIGO_SKU</td><td>STRING(30)</td><td><span class="obrig">Obrigatório</span></td><td>SKU - <em>Único</em> da variação do Produto</td></tr>
+                <tr><td>CODIGO_CD</td><td>STRING(60)</td><td><span class="obrig">Obrigatório</span></td><td>Identificador do centro de distribuição no ERP</td></tr>
+                <tr><td>QUANTIDADE</td><td>INTEGER(10)</td><td><span class="obrig">Obrigatório</span></td><td>Estoque do produto</td></tr>
+                <tr><td>QUANTIDADE_ANTERIOR</td><td>INTEGER(10)</td><td>—</td><td>Estoque mínimo do produto.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Preço OKING HUB -->
+          <div class="dbpanel">
+            <p>Nesta página vamos conhecer os campos necessários para o envio de preço para Plataforma através do OKING.</p>
+            <ul class="checklist" style="margin-top:.5rem">
+              <li>Necessário um comando SQL que consulta os preços que serão passados para a <strong>plataforma</strong>.</li>
+              <li>Os dados que a consulta deve retornar estão logo abaixo.</li>
+            </ul>
+            <div class="alert tip"><span class="alert-icon">💰</span><span><strong>Fique atento:</strong> Lembrando que a consulta deve retornar <strong>TODOS</strong> os campos, porém é necessário atribuir <strong>valor</strong> apenas aos que estão marcados como <span class="obrig">Obrigatório</span></span></div>
+            <table class="field-table">
+              <thead><tr><th>Campo</th><th>Tipo</th><th>Opcional</th><th>Descrição</th></tr></thead>
+              <tbody>
+                <tr><td>CODIGO_SKU</td><td>STRING(30)</td><td><span class="obrig">Obrigatório</span></td><td>SKU - <em>Único</em> da variação do Produto</td></tr>
+                <tr><td>LISTA_PRECO</td><td>STRING(35)</td><td><span class="obrig">Obrigatório</span></td><td>Identificador da Lista de Preço no Sales Force</td></tr>
+                <tr><td>PRECO_DE</td><td>DECIMAL(10,2)</td><td><span class="obrig">Obrigatório</span></td><td>Preço de</td></tr>
+                <tr><td>PRECO_POR</td><td>DECIMAL(10,2)</td><td><span class="obrig">Obrigatório</span></td><td>Preço por (preço Atual)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div><!-- /tw-oking-hub -->
+      </div><!-- /subsec-oking-hub -->
+
+      <!-- ── TOTVS - Querys ──────────────────────────── -->
+      <div id="subsec-totvs" style="margin-top:2rem">
+        <h3 class="subsec-h">🕸️ TOTVS - Querys</h3>
+        <div style="margin:1rem 0 .4rem;font-weight:700;font-size:.9rem;background:#1d4ed8;color:#fff;display:inline-block;padding:.25rem .9rem;border-radius:4px">View de ESTOQUE - Opção-1</div>
+        <div class="qcode-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+          <pre class="code-block qcode">select est.codprod,
+  sum(decode(est.codfilial,1,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD,est.CODFILIAL,'V')),0)) MATRIZ,
+  sum(decode(est.codfilial,2,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD,est.CODFILIAL,'V')),0)) CAMPINA,
+  sum(decode(est.codfilial,3,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD,est.CODFILIAL,'V')),0)) NATAL,
+  sum(decode(est.codfilial,4,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD,est.CODFILIAL,'V')),0)) RECIFE,
+  sum(decode(est.codfilial,5,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD,est.CODFILIAL,'V')),0)) INDUSTRIA,
+  sum(decode(est.codfilial,6,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD,est.CODFILIAL,'V')),0)) TORRE
+from pcest est, pcprodut prod
+where est.codprod = prod.codprod
+and prod.codepto not in ('124')
+GROUP BY est.CODPROD</pre>
+        </div>
+        <div style="margin:1rem 0 .4rem;font-weight:700;font-size:.9rem;background:#1d4ed8;color:#fff;display:inline-block;padding:.25rem .9rem;border-radius:4px">View de Estoque - Opção-2</div>
+        <div class="qcode-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+          <pre class="code-block qcode">SELECT est.codprod,
+  SUM(DECODE(est.codfilial, 3, PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.codprod, est.codfilial, 'V'), 0)) AS quantidade
+FROM pcest est
+JOIN pcprodut prod ON est.codprod = prod.codprod
+WHERE prod.codfornnec in (18,19)
+  AND prod.dtexclusao IS NULL
+GROUP BY est.codprod</pre>
+        </div>
+      </div><!-- /subsec-totvs -->
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-procedures')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-atualizar')">Próximo: Atualizar Versão →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         7. ATUALIZAR VERSÃO
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-atualizar">
+      <div class="section-header">
+        <div class="section-icon">🎯</div>
+        <div><div class="section-num">Etapa 7</div><div class="section-title-text">Atualizar Versão</div></div>
+        <button class="btn-next-top" onclick="goTo('sec-agendador')">Próximo: Agendador →</button>
+      </div>
+
+      <h3 style="font-size:1.05rem;font-weight:800;color:var(--text);margin-bottom:.5rem">Atualizar Versão do OKING</h3>
+      <p style="font-size:.83rem;color:var(--muted);line-height:1.65">Manter a versão atualizada garante que você aproveite todos os benefícios e se livre de possíveis bugs 🐛</p>
+
+      <div class="alert error" style="margin-top:.75rem"><span class="alert-icon">🔴</span><span><strong>Ambiente Windows:</strong> Antes de realizar a atualização, você deve <strong>parar</strong> o agendamento. veja como <button onclick="goTo('sec-agendador')" style="background:none;border:none;color:#991b1b;font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit">Parar o Agendamento</button></span></div>
+
+      <h3 class="subsec-h" style="color:var(--openk-light);border-color:var(--openk-light)">Atualizando</h3>
+      <p style="font-size:.83rem;color:var(--muted);line-height:1.65">Acesse o local onde o <strong>OKING</strong> foi instalado. Para instalações realizadas com o <strong>Miniconda</strong> siga os passos abaixo:</p>
+      <ul style="margin:.75rem 0 .5rem 1.5rem;font-size:.82rem;color:var(--muted);line-height:2">
+        <li>Localize o Anaconda (Miniconda3) no menu <strong>iniciar</strong>:
+          <img src="img/atualizar-01-anaconda.png" alt="Anaconda no menu Iniciar" class="doc-img" style="max-width:320px;margin-top:.4rem">
+        </li>
+        <li>Execute o comando para atualizar a versão</li>
+      </ul>
+
+      <div class="code-block" style="margin:.5rem 0"><span class="cm">(base) C:\usuarios\nome.usuario&gt;</span> pip install oking --upgrade</div>
+      <img src="img/atualizar-02-upgrade.png" alt="Terminal pip install oking --upgrade" class="doc-img">
+
+      <p style="margin-top:.75rem;font-size:.83rem;color:var(--muted);line-height:1.65">Seria iniciado a atualização exibindo na primeira linha a versão atual que você está utilizando:</p>
+      <div class="output-box">Requirement already satisfied: oking in c:\users\openk.tecnologia\appdata\local\miniconda3\lib\site-packages (4.1.211)</div>
+
+      <p style="margin-top:.5rem;font-size:.83rem;color:var(--muted);line-height:1.65">Imediatamente será iniciado o download da Nova Versão do <strong>oking</strong>:</p>
+      <div class="output-box">Downloading oking-4.1.212-py3-none-any.whl (83.0 MB)</div>
+
+      <p style="margin-top:.5rem;font-size:.83rem;color:var(--muted);line-height:1.65">Ao concluir será exibido a mensagem de sucesso</p>
+      <div class="output-box success">Successfully installed oking-4.1.212</div>
+
+      <div class="alert tip" style="margin-top:.75rem"><span class="alert-icon">💡</span><span>para mais comandos acessa a opção <button onclick="goTo('sec-console')" style="background:none;border:none;color:var(--tip);font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit">Via Console (comandos)</button>.</span></div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-modulos')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-agendador')">Próximo: Agendador →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         8. CRIANDO TAREFA NO AGENDADOR
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-agendador">
+      <div class="section-header">
+        <div class="section-icon">⏱️</div>
+        <div><div class="section-num">Etapa 8</div><div class="section-title-text">Criando Tarefa no Agendador</div></div>
+        <button class="btn-next-top" onclick="goTo('sec-queries')">Próximo: Queries →</button>
+      </div>
+
+      <a href="https://drive.google.com/file/d/1xCEhUX-kOgOSf-S98Z" target="_blank" rel="noopener" class="drive-card">
+        <div class="drive-icon">📁</div>
+        <div>
+          <div class="drive-card-domain">drive.google.com</div>
+          <div class="drive-card-url">https://drive.google.com/file/d/1xCEhUX-kOgOSf-S98Z…</div>
+        </div>
+      </a>
+
+      <p style="margin:.85rem 0 .4rem;font-size:.83rem;color:var(--muted)">Arquivo editado no Vídeo:</p>
+      <a href="OKING-AGENDAMENTO.BAT" download class="dl-chip">OKING-AGENDAMENTO.BAT</a>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-atualizar')">← Anterior</button>
+        <button class="btn btn-primary" onclick="goTo('sec-queries')">Próximo: Queries →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         9. QUERIES MODELO
+    ══════════════════════════════════ -->
+    <div class="section" id="sec-queries">
+      <div class="section-header">
+        <div class="section-icon">📝</div>
+        <div><div class="section-num">Etapa 9</div><div class="section-title-text">Queries Modelo</div></div>
+      </div>
+
+      <div class="alert info"><span class="alert-icon">ℹ️</span><span>Abaixo estão os modelos de queries fornecidos pela Openk. O Seller deve adaptá-las ao seu banco de dados. Substitua <code>[SCHEMA]</code> pelo nome do esquema utilizado. A validação final é feita em conjunto (a quatro mãos).</span></div>
+
+      <div class="qtab-bar">
+        <button class="qtab active" onclick="showQuery(0)">📦 Produto</button>
+        <button class="qtab" onclick="showQuery(1)">💲 Preço</button>
+        <button class="qtab" onclick="showQuery(2)">📊 Estoque</button>
+        <button class="qtab" onclick="showQuery(3)">🧾 Nota Fiscal</button>
+      </div>
+
+      <!-- Produto -->
+      <div class="qpanel active" id="qp-0">
+        <div class="step">
+          <div class="step-head"><div class="step-badge">📦</div>
+            <div style="width:100%">
+              <div class="step-title">Query — Produto</div>
+              <div class="step-body">
+                <p>Retorna catálogo completo de produtos com atributos, categorias, medidas, marca, preço e estoque da filial principal.</p>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">select
+null AS AGRUPADOR,
+null AS DESCRICAO,
+1 AS QUANTIDADE_MINIMA,
+prod.multiplo AS QUANTIDADE_CAIXA,
+CASE WHEN prod.multiplo = 1 THEN 0
+     WHEN prod.multiplo IS NULL THEN 0
+ELSE 1 END as MULTIPLO,
+null AS METAKEYWORD,
+null AS METADESCRIPTION,
+null AS MESES_GARANTIA,
+null AS TEMPO_ADICIONAL_ENTREGA,
+prod.unidade AS MEDIDA_SIGLA,
+NVL(PROD.PERCIPIVENDA,0) AS IPI,
+prod.nbm as NCM,
+null AS IMAGEM_BASE64,
+null AS FABRICANTE_LINK_IMAGEM,
+null AS MARCA_LINK_IMAGEM,
+null AS VARIACAO_OPCAO_1,
+null AS VARIACAO_OPCAO_VALOR_1,
+null AS VARIACAO_OPCAO_2,
+null AS VARIACAO_OPCAO_VALOR_2,
+null AS VARIACAO_OPCAO_3,
+null AS VARIACAO_OPCAO_VALOR_3,
+null AS EAN_14_VARIACAO,
+null AS ADICIONA_DESCRICAO_1,
+null AS ADICIONA_CONTEUDO_1,
+prod.codprod AS CODIGO_ERP,
+prod.codprod AS CODIGO_REFERENCIA,
+prod.CODFAB,
+prod.DTULTALTER,
+prod.DTULTALTCAD,
+prod.descricao AS NOME,
+prod.codprod AS SKU_VARIACAO,
+prod.codprod AS CODIGO_ERP_VARIACAO,
+prod.codauxiliar AS EAN_13_VARIACAO,
+CASE WHEN prod.obs2 = 'FL' THEN 'N' ELSE 'S' END AS ATIVO,
+prod.pesobruto AS PESO,
+prod.VOLUME AS VOLUME,
+prod.LARGURAM3 AS LARGURA,
+prod.ALTURAM3 AS ALTURA,
+prod.COMPRIMENTOM3 AS COMPRIMENTO,
+prod.codmarca as MARCA_CODIGO,
+mar.marca  as MARCA_DESCRICAO,
+prod.codmarca  as FABRICANTE_CODIGO,
+mar.marca as FABRICANTE_DESCRICAO,
+pcunidade.descricao as MEDIDA_DESCRICAO,
+prod.unidade as MEDIDA_CODIGO,
+dp.descricao as NOME_CATEGORIA_N1,
+CASE WHEN dp.codepto IS NULL THEN null ELSE concat('DEP', dp.codepto) END as CODIGO_CATEGORIA_N1,
+sec.descricao  as NOME_CATEGORIA_N2,
+CASE WHEN sec.CODSEC IS NULL THEN null ELSE concat('SEC', sec.CODSEC) END as CODIGO_CATEGORIA_N2,
+cat.categoria AS NOME_CATEGORIA_N3,
+CASE WHEN cat.codcategoria IS NULL THEN null ELSE concat('CAT', cat.codcategoria) END as CODIGO_CATEGORIA_N3,
+sub.subcategoria as NOME_CATEGORIA_N4,
+CASE WHEN sub.codsubcategoria IS NULL THEN null ELSE concat('SUB', sub.codsubcategoria) END as CODIGO_CATEGORIA_N4,
+CASE
+    WHEN NVL(tab.CALCULARIPI,'S') = 'N' THEN tab.pvenda1*0.82*1.30
+    WHEN NVL(tab.CALCULARIPI,'S') = 'S' THEN ((tab.pvenda1*0.82*1.30) * (1+(PROD.PERCIPIVENDA/100)))
+    END AS PRECO_ATUAL,
+CASE
+    WHEN NVL(tab.CALCULARIPI,'S') = 'N' THEN tab.pvenda1*0.82*1.30
+    WHEN NVL(tab.CALCULARIPI,'S') = 'S' THEN ((tab.pvenda1*0.82*1.30) * (1+(PROD.PERCIPIVENDA/100)))
+    END AS PRECO_LISTA,
+    tab.custoprecifictab as PRECO_CUSTO,
+(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(dep.CODPROD, dep.CODFILIAL, 'V')) QUANTIDADE
+
+from [SCHEMA].pctabpr tab,
+     [SCHEMA].PCUNIDADE,
+     [SCHEMA].PCTABTRIB,
+     [SCHEMA].PCTRIBUT,
+     [SCHEMA].pcmarca mar,
+     [SCHEMA].pcdepto dp,
+     [SCHEMA].pcsecao sec,
+     [SCHEMA].pcest dep,
+     [SCHEMA].pcprodut prod
+LEFT JOIN [SCHEMA].PCPRODAGREGADO PA ON pa.codprod = prod.codprod
+LEFT JOIN [SCHEMA].pccategoria cat ON cat.codcategoria = prod.codcategoria
+LEFT JOIN [SCHEMA].pcsubcategoria sub ON sub.codsubcategoria = prod.codsubcategoria
+
+where
+tab.codprod = prod.codprod
+and pcunidade.unidade = prod.unidade
+and sec.codsec = prod.codsec
+and dep.codfilial = pctabtrib.codfilialnf
+and dep.codprod = prod.codprod
+and pctabtrib.codfilialnf = dep.codfilial
+and mar.codmarca = prod.codmarca
+and prod.codepto = dp.codepto
+and sec.codsec = prod.codsec
+AND PCTABTRIB.CODST = PCTRIBUT.CODST
+AND PCTABTRIB.CodProd = PROD.CodProd
+and prod.ENVIAECOMMERCE = 'S'
+AND PCTABTRIB.UFDESTINO = 'SP'
+and tab.numregiao = '4'
+AND DEP.codfilial = 1
+and (PKG_ESTOQUE.ESTOQUE_DISPONIVEL(dep.CODPROD, dep.CODFILIAL, 'V')) >= 0
+and prod.codepto not in ('124')</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preço -->
+      <div class="qpanel" id="qp-1">
+        <div class="step">
+          <div class="step-head"><div class="step-badge">💲</div>
+            <div style="width:100%">
+              <div class="step-title">Query — Preço</div>
+              <div class="step-body">
+                <p>Retorna preços por região/tabela com cálculo de IPI. Colunas: <code>PRECO_ATUAL</code>, <code>PRECO_LISTA</code>, <code>PRECO_OUTRO</code> e <code>MARTINS</code>.</p>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">SELECT
+ PCTABPR.NUMREGIAO AS CODIGO_LISTA_PRECO
+,PCTABPR.CODPROD  AS SKU
+
+,CASE
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'N' THEN PCTABPR.ptabela * 1.04
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'S' THEN PCTABPR.ptabela * 1.04
+    END AS PRECO_ATUAL
+
+,CASE
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'N' THEN PCTABPR.ptabela * 1.06
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'S' THEN (PCTABPR.ptabela * (1+(NVL(PCPRODUT.PERCIPIVENDA,0)/100))*1.06)
+    END AS PRECO_LISTA
+
+,CASE
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'N' THEN PCTABPR.ptabela
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'S' THEN (PCTABPR.ptabela * (1+(NVL(PCPRODUT.PERCIPIVENDA,0)/100)))
+    END AS PRECO_OUTRO
+
+,CASE
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'N' THEN TRUNC(NVL(PCTABPR.ptabela/0.9, 0),2)
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'S' THEN TRUNC(NVL(PCTABPR.ptabela * (1+(NVL(PCPRODUT.PERCIPIVENDA,0)/100))/0.9, 0),2)
+    END AS MARTINS
+
+,CASE
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'N' AND PCPRODFILIAL.calculaipi = 'N' THEN 0
+    WHEN NVL(PCTABPR.CALCULARIPI,'S') = 'S' AND PCPRODFILIAL.calculaipi = 'S' THEN NVL(PCPRODUT.PERCIPIVENDA,0)
+    END AS IPI
+
+FROM PCREGIAO, PCTABPR, PCTRIBUT, PCEST EST,
+     PCPRODUT, PCFILIAL, PCFORNEC, PCPRODFILIAL, PCCONSUM, PCTABTRIB
+WHERE ((PCREGIAO.STATUS NOT IN ('I')) OR (PCREGIAO.STATUS IS NULL))
+  AND PCTABPR.CODPROD     = PCPRODUT.CODPROD
+  AND PCTABPR.NUMREGIAO   = PCREGIAO.NUMREGIAO
+  AND PCPRODUT.CODFORNEC  = PCFORNEC.CODFORNEC
+  AND PCPRODFILIAL.CODPROD   = EST.CODPROD
+  AND PCPRODFILIAL.CODFILIAL = EST.CODFILIAL
+  AND EST.CODFILIAL     = PCFILIAL.CODIGO
+  AND PCTABPR.CODPROD     = EST.CODPROD
+  AND DECODE(NVL(PCREGIAO.CODFILIAL,'99'),'99', 1, PCREGIAO.CODFILIAL) = EST.CODFILIAL
+  AND (PCTABTRIB.CODFILIALNF = DECODE(NVL(PCREGIAO.CODFILIAL,'99'),'99',
+       EST.CODFILIAL, PCREGIAO.CODFILIAL))
+  AND PCTABTRIB.UFDESTINO   = PCREGIAO.UF
+  AND PCTABTRIB.CODPROD     = PCTABPR.CODPROD
+  AND PCTABTRIB.CODST       = PCTRIBUT.CODST
+ORDER BY PCTABPR.NUMREGIAO</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estoque -->
+      <div class="qpanel" id="qp-2">
+        <div class="step">
+          <div class="step-head"><div class="step-badge">📊</div>
+            <div style="width:100%">
+              <div class="step-title">Query — Estoque</div>
+              <div class="step-body">
+                <p>Retorna estoque disponível por filial usando <code>PKG_ESTOQUE.ESTOQUE_DISPONIVEL</code>. Produtos com <code>revenda = 'N'</code> retornam zerado automaticamente.</p>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">select est.codprod, prod.descricao,
+CASE WHEN prod.revenda = 'N' THEN 0
+ELSE sum(decode(est.codfilial,1,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD, est.CODFILIAL, 'V')),0)) END AS MATRIZ,
+
+CASE WHEN prod.revenda = 'N' THEN 0
+ELSE sum(decode(est.codfilial,2,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD, est.CODFILIAL, 'V')),0)) END AS CAMPINA,
+
+CASE WHEN prod.revenda = 'N' THEN 0
+ELSE sum(decode(est.codfilial,3,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD, est.CODFILIAL, 'V')),0)) END AS NATAL,
+
+CASE WHEN prod.revenda = 'N' THEN 0
+ELSE sum(decode(est.codfilial,4,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD, est.CODFILIAL, 'V')),0)) END AS RECIFE,
+
+CASE WHEN prod.revenda = 'N' THEN 0
+ELSE sum(decode(est.codfilial,5,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD, est.CODFILIAL, 'V')),0)) END AS INDUSTRIA,
+
+CASE WHEN prod.revenda = 'N' THEN 0
+ELSE sum(decode(est.codfilial,6,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD, est.CODFILIAL, 'V')),0)) END AS TORRE,
+
+CASE WHEN prod.revenda = 'N' THEN 0
+ELSE sum(decode(est.codfilial,7,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD, est.CODFILIAL, 'V')),0)) END AS SERRA,
+
+CASE WHEN prod.revenda = 'N' THEN 0
+ELSE sum(decode(est.codfilial,10,(PKG_ESTOQUE.ESTOQUE_DISPONIVEL(est.CODPROD, est.CODFILIAL, 'V')),0)) END AS NYOLOG
+
+from pcest est, pcprodut prod
+where
+est.codprod = prod.codprod
+and prod.codepto not in ('124')
+GROUP BY est.CODPROD, PROD.revenda, prod.descricao</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nota Fiscal -->
+      <div class="qpanel" id="qp-3">
+        <div class="step">
+          <div class="step-head"><div class="step-badge">🧾</div>
+            <div style="width:100%">
+              <div class="step-title">Query — Nota Fiscal</div>
+              <div class="step-body">
+                <p>Retorna dados da NF-e vinculada ao pedido: chave, série, número, valor, data de emissão e XML. Relaciona <code>pcdoceletronico</code>, <code>pcnfsaid</code> e <code>pcpedc</code>.</p>
+                <div class="qcode-wrap">
+                  <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                  <pre class="code-block qcode">select c.numpedrca as pedido_id,
+       b.chavenfe as chave_nfe,
+       b.serie as num_serie,
+       b.numnota as num_nf,
+       b.vltotal as valor_nf,
+       b.dtfat as data_emissao,
+       c.numitens as quantidade,
+       '1' as link_nf,  -- nao tem link danfe
+       '1' as link_xml, -- nao tem link xml
+       a.xmlnfe as XML
+from
+pcdoceletronico a, -- PEGA O XML DA NOTA
+pcnfsaid b,        -- TABELA DE NFE DO ERP
+pcpedc c           -- TABELA DE CABECALHO DO PEDIDO
+where a.numtransacao = b.numtransvenda
+and a.numtransacao = c.numtransvenda
+and a.xmlnfe is not null</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" style="margin-top:1rem">
+        <div class="step-head"><div class="step-badge">✔</div>
+          <div>
+            <div class="step-title">Validação conjunta</div>
+            <div class="step-body">
+              <p>Após personalizar todas as queries, a Openk e o Seller realizam a <strong>validação a quatro mãos</strong> antes do go-live.</p>
+              <div class="alert success"><span class="alert-icon">✅</span><span>A validação deve cobrir todos os cenários: produto com variação, estoque zerado, pedido cancelado e NF complementar.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-outline" onclick="goTo('sec-agendador')">← Anterior</button>
+        <div class="alert success" style="margin:0;padding:.5rem .9rem;font-size:.78rem">
+          <span class="alert-icon">🚀</span><span><strong>Integração ativa!</strong> Com os jobs configurados e as queries validadas, o OKING sincronizará automaticamente os dados com a plataforma Allhub.</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="support-bar">
+  <div class="support-bar-inner">
+    <div class="support-bar-text">
+      <div class="support-label">📧 Suporte Técnico</div>
+      <div class="support-title">Precisa de ajuda com a instalação?</div>
+      <div class="support-sub">Entre em contato com o suporte técnico da Openk</div>
+    </div>
+    <a href="mailto:suporteb2c@openk.com.br" style="display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:white;font-size:.8rem;font-weight:600;padding:.55rem 1.2rem;border-radius:.5rem;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.12)'">✉ suporteb2c@openk.com.br</a>
+  </div>
+</div>
+
+<footer>
+  <strong>Openk Tecnologia</strong> &nbsp;·&nbsp; Guia de Instalação OKING Client
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  function goTo(id) {
+    sections.forEach(s => s.classList.toggle('active', s.id === id));
+    navItems.forEach(n => {
+      const fn = n.getAttribute('onclick') || '';
+      n.classList.toggle('active', fn.includes("'"+id+"'"));
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function goToDbTab(sectionId, wrapperId, tabIdx) {
+    goTo(sectionId);
+    setTimeout(() => {
+      const wrapper = document.getElementById(wrapperId);
+      if (!wrapper) return;
+      wrapper.scrollIntoView({behavior:'smooth', block:'start'});
+      if (tabIdx < 0) return;
+      const bar = wrapper.querySelector('.dbtab-bar');
+      if (!bar) return;
+      const section = bar.parentElement;
+      section.querySelectorAll('.dbpanel').forEach((p,i) => p.classList.toggle('active', i===tabIdx));
+      bar.querySelectorAll('.dbtab').forEach((t,i) => t.classList.toggle('active', i===tabIdx));
+    }, 120);
+  }
+
+  function showQuery(idx) {
+    document.querySelectorAll('.qpanel').forEach((p,i) => p.classList.toggle('active', i===idx));
+    document.querySelectorAll('.qtab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  }
+
+  function showDb(btn, idx) {
+    const bar = btn.closest('.dbtab-bar');
+    const section = bar.parentElement;
+    section.querySelectorAll('.dbpanel').forEach((p,i) => p.classList.toggle('active', i===idx));
+    bar.querySelectorAll('.dbtab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  }
+
+  function toggleSub(listId, togId) {
+    const list = document.getElementById(listId);
+    const tog  = document.getElementById(togId);
+    const isCollapsed = list.classList.toggle('collapsed');
+    tog.classList.toggle('collapsed', isCollapsed);
+    const arrow = tog.querySelector('.toggle-arrow');
+    if (arrow) arrow.style.transform = isCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
+    if (!isCollapsed) list.style.maxHeight = list.scrollHeight + 'px';
+    else list.style.maxHeight = '0';
+  }
+
+  // Init: measure heights so CSS transition works
+  document.addEventListener('DOMContentLoaded', () => {
+    ['sub-exec','sub-db','sub-cfg'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.maxHeight = el.scrollHeight + 'px';
+    });
+  });
+
+  function copyCode(btn) {
+    const code = btn.nextElementSibling.textContent;
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
